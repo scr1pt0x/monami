@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="assets/logo-monami.png" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180" />
+    <title>monami Cafe - Бронирование</title>
+    <meta name="description" content="Бронирование столика в кофейне monami." />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <script>
+      document.write('<link rel="stylesheet" href="theme.css?v=' + Date.now() + '" />');
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="logo" href="index.html" aria-label="monami - главная">
+          <img src="assets/logo-monami.png" alt="monami" />
+        </a>
+        <button class="menu-btn" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+        <nav class="primary-nav">
+          <a href="index.html">Главная</a>
+          <a href="menu.html">Меню</a>
+          <a href="gallery.html">Галерея</a>
+          <a href="contacts.html">Контакты</a>
+          <a class="active" href="booking.html">Бронь</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Переключение темы">
+          <button class="theme-option active" type="button" data-theme-value="light" aria-pressed="true" aria-label="Светлая тема">
+            ☀
+          </button>
+          <button class="theme-option" type="button" data-theme-value="dark" aria-pressed="false" aria-label="Темная тема">
+            ☾
+          </button>
+        </div>
+        <button class="branch-open-btn" type="button" data-branch-open-modal aria-label="Выбрать филиал">Филиал</button>
+        <div class="branch-switch" role="group" aria-label="Выбор филиала">
+          <button class="branch-option" type="button" data-branch-select="znamenskoe">Знаменское</button>
+          <button class="branch-option" type="button" data-branch-select="naur">Наур</button>
+        </div>
+        <a class="pill-btn desktop-booking" href="booking.html">Забронировать</a>
+      </div>
+    </header>
+
+    <main class="inner-main">
+      <section class="page-hero page-hero--compact">
+        <div class="wrap" data-animate>
+          <h1>Бронь</h1>
+          <p>Коротко о правилах и номер администратора.</p>
+        </div>
+      </section>
+
+      <section class="wrap booking-layout booking-layout-single">
+        <aside class="booking-side" data-animate>
+          <h2>Перед визитом</h2>
+          <ul>
+            <li>Стол держим 15 минут.</li>
+            <li>От 6 человек — звоните заранее.</li>
+          </ul>
+          <a class="pill-btn" href="tel:+70000000000" data-branch-phone-link>Позвонить администратору</a>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer-v2">
+      <div class="wrap footer-v2-inner">
+        <div>
+          <p class="logo">monami</p>
+          <p>Кофейня monami · Знаменское и Наур</p>
+        </div>
+        <div>
+          <p data-branch-hours-text>Ежедневно 09:00 - 23:00</p>
+          <a href="tel:+70000000000" data-branch-phone-link data-branch-phone-text>+7 (000) 000-00-00</a>
+        </div>
+        <div class="social-row">
+          <a href="https://www.instagram.com/monami_zn?igsh=a2JkZmlyNHBlems5" data-branch-instagram-link target="_blank" rel="noreferrer"
+            >Instagram</a
+          >
+          <a href="https://wa.me/70000000000" data-branch-whatsapp-link target="_blank" rel="noreferrer">WhatsApp</a>
+          <a href="https://t.me/" target="_blank" rel="noreferrer">Telegram</a>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="quick-dock">
+      <a class="is-primary" href="menu.html">Меню</a>
+      <a class="is-active" href="booking.html">Бронь</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+
+    <div class="branch-modal" data-branch-modal hidden>
+      <div class="branch-modal-card">
+        <h2>Выберите филиал</h2>
+        <p>Телефон, карта и соцсети зависят от филиала.</p>
+        <div class="branch-modal-actions">
+          <button type="button" data-branch-modal-select="znamenskoe">Знаменское</button>
+          <button type="button" data-branch-modal-select="naur">Наур</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const appScript = document.createElement("script");
+      appScript.src = "script.js?v=" + Date.now();
+      document.body.appendChild(appScript);
+    </script>
+  </body>
+</html>

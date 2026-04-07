@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="assets/logo-monami.png" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180" />
+    <title>monami Cafe - Меню</title>
+    <meta name="description" content="Меню кофейни monami: завтраки, горячие блюда, десерты и напитки." />
+    <!-- Фото-примеры: Unsplash (unsplash.com/license) -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <script>
+      document.write('<link rel="stylesheet" href="theme.css?v=' + Date.now() + '" />');
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="logo" href="index.html" aria-label="monami - главная">
+          <img src="assets/logo-monami.png" alt="monami" />
+        </a>
+        <button class="menu-btn" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+        <nav class="primary-nav">
+          <a href="index.html">Главная</a>
+          <a class="active" href="menu.html">Меню</a>
+          <a href="gallery.html">Галерея</a>
+          <a href="contacts.html">Контакты</a>
+          <a href="booking.html">Бронь</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Переключение темы">
+          <button class="theme-option active" type="button" data-theme-value="light" aria-pressed="true" aria-label="Светлая тема">
+            ☀
+          </button>
+          <button class="theme-option" type="button" data-theme-value="dark" aria-pressed="false" aria-label="Темная тема">
+            ☾
+          </button>
+        </div>
+        <button class="branch-open-btn" type="button" data-branch-open-modal aria-label="Выбрать филиал">Филиал</button>
+        <div class="branch-switch" role="group" aria-label="Выбор филиала">
+          <button class="branch-option" type="button" data-branch-select="znamenskoe">Знаменское</button>
+          <button class="branch-option" type="button" data-branch-select="naur">Наур</button>
+        </div>
+        <a class="pill-btn desktop-booking" href="booking.html">Забронировать</a>
+      </div>
+    </header>
+
+    <main class="inner-main">
+      <section class="page-hero page-hero--menu">
+        <div class="wrap menu-intro" data-animate>
+          <div class="menu-intro-text">
+            <h1>Меню</h1>
+          </div>
+        </div>
+      </section>
+
+      <section class="menu-quick-nav-wrap">
+        <div class="wrap">
+          <nav class="menu-quick-nav" aria-label="Категории меню" data-menu-nav>
+            <a href="#cat-breakfast" data-menu-link>Завтраки</a>
+            <a href="#cat-salads" data-menu-link>Салаты</a>
+            <a href="#cat-hot" data-menu-link>Горячее</a>
+            <a href="#cat-desserts" data-menu-link>Десерты</a>
+            <a href="#cat-drinks" data-menu-link>Напитки</a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="menu-board qr-menu-board">
+        <div class="wrap">
+          <section id="cat-breakfast" class="menu-category" data-menu-section data-animate>
+            <div class="menu-category-head">
+              <h2>Завтраки</h2>
+              <p class="menu-category-note">Подаются до 14:00</p>
+            </div>
+            <div class="dish-grid">
+              <a class="dish-card" href="dish.html?item=omelet-herbs" aria-label="Открыть страницу блюда: Французский омлет с травами">
+                <div class="dish-photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80"
+                    alt="Завтрак с яйцами и тостом — пример для омлета"
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="dish-body">
+                  <div class="dish-top">
+                    <h3>Французский омлет с травами</h3>
+                    <p class="dish-price">510 ₽</p>
+                  </div>
+                  <p class="dish-desc">Нежный омлет из трех яиц с зеленым маслом и свежей зеленью.</p>
+                  <div class="dish-meta">
+                    <span>260 г</span>
+                    <div class="allergen-list">
+                      <span>Яйцо</span>
+                      <span>Лактоза</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <a class="dish-card" href="dish.html?item=syrniki-berry" aria-label="Открыть страницу блюда: Сырники с ягодным соусом">
+                <div class="dish-photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80"
+                    alt="Блинчики с ягодами — пример для сырников"
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="dish-body">
+                  <div class="dish-top">
+                    <h3>Сырники с ягодным соусом</h3>
+                    <p class="dish-price">480 ₽</p>
+                  </div>
+                  <p class="dish-desc">Творожные сырники с легким ванильным ароматом и соусом из малины.</p>
+                  <div class="dish-meta">
+                    <span>290 г</span>
+                    <div class="allergen-list">
+                      <span>Глютен</span>
+                      <span>Лактоза</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <a class="dish-card" href="dish.html?item=croque-madame" aria-label="Открыть страницу блюда: Крок-мадам">
+                <div class="dish-photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80"
+                    alt="Сэндвич с яйцом — пример для крок-мадам"
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="dish-body">
+                  <div class="dish-top">
+                    <h3>Крок-мадам</h3>
+                    <p class="dish-price">570 ₽</p>
+                  </div>
+                  <p class="dish-desc">Тост на бриоши с ветчиной, сыром и соусом бешамель под яйцом.</p>
+                  <div class="dish-meta">
+                    <span>320 г</span>
+                    <div class="allergen-list">
+                      <span>Глютен</span>
+                      <span>Яйцо</span>
+                      <span>Лактоза</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <section id="cat-salads" class="menu-category" data-menu-section data-animate>
+            <div class="menu-category-head">
+              <h2>Салаты</h2>
+              <p class="menu-category-note">Легкие позиции</p>
+            </div>
+            <div class="dish-grid">
+              <a class="dish-card" href="dish.html?item=caesar-chicken" aria-label="Открыть страницу блюда: Цезарь с курицей">
+                <div class="dish-photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80"
+                    alt="Салат цезарь с курицей"
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="dish-body">
+                  <div class="dish-top">
+                    <h3>Цезарь с курицей</h3>
+                    <p class="dish-price">620 ₽</p>
+                  </div>
+                  <p class="dish-desc">Романо, филе курицы, пармезан, соус цезарь и гренки.</p>
+                  <div class="dish-meta">
+                    <span>280 г</span>
+                    <div class="allergen-list">
+                      <span>Глютен</span>
+                      <span>Яйцо</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <a class="dish-card" href="dish.html?item=warm-roastbeef-salad" aria-label="Открыть страницу блюда: Теплый салат с ростбифом">
+                <div class="dish-photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80"
+                    alt="Салат с овощами и белком — пример для тёплого салата"
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="dish-body">
+                  <div class="dish-top">
+                    <h3>Теплый салат с ростбифом</h3>
+                    <p class="dish-price">690 ₽</p>
+                  </div>
+                  <p class="dish-desc">Ростбиф средней прожарки, свежие томаты, рукола и медовая заправка.</p>
+                  <div class="dish-meta">
+                    <span>300 г</span>
+                    <div class="allergen-list">
+                      <span>Горчица</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <section id="cat-hot" class="menu-category" data-menu-section data-animate>
+            <div class="menu-category-head">
+              <h2>Горячее</h2>
+              <p class="menu-category-note">Фирменные блюда</p>
+            </div>
+            <div class="dish-grid">
+              <a class="dish-card" href="dish.html?item=beef-grill-veg" aria-label="Открыть страницу блюда: Говядина с овощами гриль">
+                <div class="dish-photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80"
+                    alt="Стейк с гарниром — пример для блюда из говядины"
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="dish-body">
+                  <div class="dish-top">
+                    <h3>Говядина с овощами гриль</h3>
+                    <p class="dish-price">890 ₽</p>
+                  </div>
+                  <p class="dish-desc">Сочная вырезка, запеченные овощи и перечный демиглас.</p>
+                  <div class="dish-meta">
+                    <span>340 г</span>
+                    <div class="allergen-list">
+                      <span>Сельдерей</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <a class="dish-card" href="dish.html?item=risotto-porcini" aria-label="Открыть страницу блюда: Ризотто с белыми грибами">
+                <div class="dish-photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80"
+                    alt="Ризотто в миске"
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="dish-body">
+                  <div class="dish-top">
+                    <h3>Ризотто с белыми грибами</h3>
+                    <p class="dish-price">760 ₽</p>
+                  </div>
+                  <p class="dish-desc">Кремовая текстура риса арборио, белые грибы и выдержанный пармезан.</p>
+                  <div class="dish-meta">
+                    <span>320 г</span>
+                    <div class="allergen-list">
+                      <span>Лактоза</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <a class="dish-card" href="dish.html?item=truffle-pasta" aria-label="Открыть страницу блюда: Паста с трюфелем">
+                <div class="dish-photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80"
+                    alt="Паста на тарелке"
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="dish-body">
+                  <div class="dish-top">
+                    <h3>Паста с трюфелем</h3>
+                    <p class="dish-price">740 ₽</p>
+                  </div>
+                  <p class="dish-desc">Домашняя паста в сливочном соусе с трюфельной пастой и сыром.</p>
+                  <div class="dish-meta">
+                    <span>300 г</span>
+                    <div class="allergen-list">
+                      <span>Глютен</span>
+                      <span>Лактоза</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <section id="cat-desserts" class="menu-category" data-menu-section data-animate>
+            <div class="menu-category-head">
+              <h2>Десерты</h2>
+              <p class="menu-category-note">Сладкие позиции</p>
+            </div>
+            <div class="dish-grid">
+              <a class="dish-card" href="dish.html?item=panna-cotta-berries" aria-label="Открыть страницу блюда: Панна-котта с ягодами">
+                <div class="dish-photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80"
+                    alt="Десерт с ягодами — пример для панна-котты"
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="dish-body">
+                  <div class="dish-top">
+                    <h3>Панна-котта с ягодами</h3>
+                    <p class="dish-price">420 ₽</p>
+                  </div>
+                  <p class="dish-desc">Итальянский сливочный десерт с натуральным ягодным кули.</p>
+                  <div class="dish-meta">
+                    <span>180 г</span>
+                    <div class="allergen-list">
+                      <span>Лактоза</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <a class="dish-card" href="dish.html?item=choco-fondant" aria-label="Открыть страницу блюда: Шоколадный фондан">
+                <div class="dish-photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80"
+                    alt="Шоколадный десерт — пример для фондана"
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="dish-body">
+                  <div class="dish-top">
+                    <h3>Шоколадный фондан</h3>
+                    <p class="dish-price">460 ₽</p>
+                  </div>
+                  <p class="dish-desc">Теплый кекс с жидким центром и шариком ванильного мороженого.</p>
+                  <div class="dish-meta">
+                    <span>170 г</span>
+                    <div class="allergen-list">
+                      <span>Глютен</span>
+                      <span>Яйцо</span>
+                      <span>Лактоза</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <section id="cat-drinks" class="menu-category" data-menu-section data-animate>
+            <div class="menu-category-head">
+              <h2>Напитки</h2>
+              <p class="menu-category-note">Кофе и чай</p>
+            </div>
+            <div class="dish-grid">
+              <a class="dish-card" href="dish.html?item=vanilla-latte" aria-label="Открыть страницу напитка: Латте ванильный">
+                <div class="dish-photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80"
+                    alt="Кофе латте в чашке"
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="dish-body">
+                  <div class="dish-top">
+                    <h3>Латте ванильный</h3>
+                    <p class="dish-price">340 ₽</p>
+                  </div>
+                  <p class="dish-desc">Эспрессо, молоко и натуральный ванильный сироп.</p>
+                  <div class="dish-meta">
+                    <span>300 мл</span>
+                    <div class="allergen-list">
+                      <span>Лактоза</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <a class="dish-card" href="dish.html?item=citrus-ginger-tea" aria-label="Открыть страницу напитка: Чай авторский цитрус-имбирь">
+                <div class="dish-photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=80"
+                    alt="Чай в чашке с дольками цитруса"
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="dish-body">
+                  <div class="dish-top">
+                    <h3>Чай авторский цитрус-имбирь</h3>
+                    <p class="dish-price">310 ₽</p>
+                  </div>
+                  <p class="dish-desc">Согревающий чай с цитрусом, имбирем и медом.</p>
+                  <div class="dish-meta">
+                    <span>450 мл</span>
+                    <div class="allergen-list">
+                      <span>Мед</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="qr-help">
+        <div class="wrap qr-help-inner" data-animate>
+          <div>
+            <h2>Вопрос по составу?</h2>
+            <p>Аллергии и замены — у официанта.</p>
+          </div>
+          <div class="qr-help-actions">
+            <a class="pill-btn solid" href="tel:+70000000000" data-branch-phone-link>Позвонить в зал</a>
+            <a class="pill-btn" href="contacts.html">Контакты</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-v2">
+      <div class="wrap footer-v2-inner">
+        <div>
+          <p class="logo">monami</p>
+          <p>Кофейня monami · Знаменское и Наур</p>
+        </div>
+        <div>
+          <p data-branch-hours-text>Ежедневно 09:00 - 23:00</p>
+          <a href="tel:+70000000000" data-branch-phone-link data-branch-phone-text>+7 (000) 000-00-00</a>
+        </div>
+        <div class="social-row">
+          <a href="https://www.instagram.com/monami_zn?igsh=a2JkZmlyNHBlems5" data-branch-instagram-link target="_blank" rel="noreferrer"
+            >Instagram</a
+          >
+          <a href="https://wa.me/70000000000" data-branch-whatsapp-link target="_blank" rel="noreferrer">WhatsApp</a>
+          <a href="https://t.me/" target="_blank" rel="noreferrer">Telegram</a>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="quick-dock">
+      <a class="is-primary is-active" href="menu.html">Меню</a>
+      <a href="booking.html">Бронь</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+
+    <div class="branch-modal" data-branch-modal hidden>
+      <div class="branch-modal-card">
+        <h2>Выберите филиал</h2>
+        <p>Телефон, карта и соцсети зависят от филиала.</p>
+        <div class="branch-modal-actions">
+          <button type="button" data-branch-modal-select="znamenskoe">Знаменское</button>
+          <button type="button" data-branch-modal-select="naur">Наур</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const appScript = document.createElement("script");
+      appScript.src = "script.js?v=" + Date.now();
+      document.body.appendChild(appScript);
+    </script>
+  </body>
+</html>
