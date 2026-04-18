@@ -2,8 +2,6 @@ const menuButton = document.querySelector(".menu-btn");
 const nav = document.querySelector(".primary-nav");
 const topbar = document.querySelector(".topbar");
 const themeOptions = document.querySelectorAll(".theme-option");
-const categoryLinks = document.querySelectorAll("[data-menu-link]");
-const categorySections = document.querySelectorAll("[data-menu-section]");
 const dishPageRoot = document.querySelector("[data-dish-page]");
 const branchSwitchButtons = document.querySelectorAll("[data-branch-select]");
 const branchModal = document.querySelector("[data-branch-modal]");
@@ -39,128 +37,8 @@ const branchData = {
   },
 };
 const branchKeys = Object.keys(branchData);
-const dishData = {
-  "omelet-herbs": {
-    category: "Завтраки",
-    title: "Французский омлет с травами",
-    desc: "Нежный омлет из трех яиц с зеленым маслом и свежей зеленью.",
-    weight: "260 г",
-    price: "510 ₽",
-    allergens: ["Яйцо", "Лактоза"],
-    image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1200&h=900&q=80",
-    imageAlt: "Завтрак с яйцами и тостом",
-  },
-  "syrniki-berry": {
-    category: "Завтраки",
-    title: "Сырники с ягодным соусом",
-    desc: "Творожные сырники с легким ванильным ароматом и соусом из малины.",
-    weight: "290 г",
-    price: "480 ₽",
-    allergens: ["Глютен", "Лактоза"],
-    image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=1200&h=900&q=80",
-    imageAlt: "Блинчики с ягодами",
-  },
-  "croque-madame": {
-    category: "Завтраки",
-    title: "Крок-мадам",
-    desc: "Тост на бриоши с ветчиной, сыром и соусом бешамель под яйцом.",
-    weight: "320 г",
-    price: "570 ₽",
-    allergens: ["Глютен", "Яйцо", "Лактоза"],
-    image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=1200&h=900&q=80",
-    imageAlt: "Сэндвич с яйцом",
-  },
-  "caesar-chicken": {
-    category: "Салаты",
-    title: "Цезарь с курицей",
-    desc: "Романо, филе курицы, пармезан, соус цезарь и гренки.",
-    weight: "280 г",
-    price: "620 ₽",
-    allergens: ["Глютен", "Яйцо"],
-    image: "https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=1200&h=900&q=80",
-    imageAlt: "Салат цезарь с курицей",
-  },
-  "warm-roastbeef-salad": {
-    category: "Салаты",
-    title: "Теплый салат с ростбифом",
-    desc: "Ростбиф средней прожарки, свежие томаты, рукола и медовая заправка.",
-    weight: "300 г",
-    price: "690 ₽",
-    allergens: ["Горчица"],
-    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&h=900&q=80",
-    imageAlt: "Салат с овощами и белком",
-  },
-  "beef-grill-veg": {
-    category: "Горячее",
-    title: "Говядина с овощами гриль",
-    desc: "Сочная вырезка, запеченные овощи и перечный демиглас.",
-    weight: "340 г",
-    price: "890 ₽",
-    allergens: ["Сельдерей"],
-    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&h=900&q=80",
-    imageAlt: "Стейк с гарниром",
-  },
-  "risotto-porcini": {
-    category: "Горячее",
-    title: "Ризотто с белыми грибами",
-    desc: "Кремовая текстура риса арборио, белые грибы и выдержанный пармезан.",
-    weight: "320 г",
-    price: "760 ₽",
-    allergens: ["Лактоза"],
-    image: "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=1200&h=900&q=80",
-    imageAlt: "Ризотто в миске",
-  },
-  "truffle-pasta": {
-    category: "Горячее",
-    title: "Паста с трюфелем",
-    desc: "Домашняя паста в сливочном соусе с трюфельной пастой и сыром.",
-    weight: "300 г",
-    price: "740 ₽",
-    allergens: ["Глютен", "Лактоза"],
-    image: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=1200&h=900&q=80",
-    imageAlt: "Паста на тарелке",
-  },
-  "panna-cotta-berries": {
-    category: "Десерты",
-    title: "Панна-котта с ягодами",
-    desc: "Итальянский сливочный десерт с натуральным ягодным кули.",
-    weight: "180 г",
-    price: "420 ₽",
-    allergens: ["Лактоза"],
-    image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&h=900&q=80",
-    imageAlt: "Сливочный десерт с ягодами",
-  },
-  "choco-fondant": {
-    category: "Десерты",
-    title: "Шоколадный фондан",
-    desc: "Теплый кекс с жидким центром и шариком ванильного мороженого.",
-    weight: "170 г",
-    price: "460 ₽",
-    allergens: ["Глютен", "Яйцо", "Лактоза"],
-    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1200&h=900&q=80",
-    imageAlt: "Шоколадный десерт",
-  },
-  "vanilla-latte": {
-    category: "Напитки",
-    title: "Латте ванильный",
-    desc: "Эспрессо, молоко и натуральный ванильный сироп.",
-    weight: "300 мл",
-    price: "340 ₽",
-    allergens: ["Лактоза"],
-    image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=1200&h=900&q=80",
-    imageAlt: "Латте в чашке",
-  },
-  "citrus-ginger-tea": {
-    category: "Напитки",
-    title: "Чай авторский цитрус-имбирь",
-    desc: "Согревающий чай с цитрусом, имбирем и медом.",
-    weight: "450 мл",
-    price: "310 ₽",
-    allergens: ["Мед"],
-    image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&h=900&q=80",
-    imageAlt: "Чай с цитрусом",
-  },
-};
+/** Позиции меню подгружаются из menu-data.js (см. scripts/generate-menu-data.mjs). */
+const dishData = window.__MONAMI_DISH_DATA__ || {};
 
 const readBranchFromQuery = () => {
   const params = new URLSearchParams(window.location.search);
@@ -321,8 +199,23 @@ const renderDishPage = () => {
   }
   const params = new URLSearchParams(window.location.search);
   const dishKey = params.get("item");
-  const fallbackDishKey = "omelet-herbs";
-  const selectedDish = dishData[dishKey] || dishData[fallbackDishKey];
+  const fallbackDishKey = "anglijskij-zavtrak";
+
+  const resolveDish = () => {
+    if (!dishKey) {
+      return dishData[fallbackDishKey] || null;
+    }
+    const d = dishData[dishKey];
+    if (!d) {
+      return null;
+    }
+    if (!d.hasLocalPhoto) {
+      return null;
+    }
+    return d;
+  };
+
+  const selectedDish = resolveDish();
 
   const titleNode = document.querySelector("[data-dish-title]");
   const categoryNode = document.querySelector("[data-dish-category]");
@@ -331,6 +224,25 @@ const renderDishPage = () => {
   const priceNode = document.querySelector("[data-dish-price]");
   const imageNode = document.querySelector("[data-dish-image]");
   const allergenListNode = document.querySelector("[data-dish-allergens]");
+
+  if (!selectedDish) {
+    if (titleNode) titleNode.textContent = "Позиция недоступна";
+    if (categoryNode) categoryNode.textContent = "";
+    if (descNode) {
+      descNode.textContent = dishKey
+        ? "Эта позиция не показывается на сайте или ссылка устарела. Откройте актуальное меню."
+        : "Обновите страницу или откройте меню ещё раз.";
+    }
+    if (weightNode) weightNode.textContent = "";
+    if (priceNode) priceNode.textContent = "";
+    if (imageNode) {
+      imageNode.removeAttribute("src");
+      imageNode.setAttribute("alt", "");
+    }
+    if (allergenListNode) allergenListNode.innerHTML = "";
+    document.title = "monami Cafe — позиция меню";
+    return;
+  }
 
   if (titleNode) titleNode.textContent = selectedDish.title;
   if (categoryNode) categoryNode.textContent = selectedDish.category;
@@ -344,7 +256,7 @@ const renderDishPage = () => {
 
   if (allergenListNode) {
     allergenListNode.innerHTML = "";
-    selectedDish.allergens.forEach((item) => {
+    (selectedDish.allergens || []).forEach((item) => {
       const chip = document.createElement("span");
       chip.textContent = item;
       allergenListNode.append(chip);
@@ -427,7 +339,18 @@ if (topbar) {
   });
 }
 
-if (categoryLinks.length > 0 && categorySections.length > 0) {
+let menuQuickNavInitialized = false;
+const setupMenuQuickNav = () => {
+  if (menuQuickNavInitialized) {
+    return;
+  }
+  const categoryLinks = document.querySelectorAll("[data-menu-link]");
+  const categorySections = document.querySelectorAll("[data-menu-section]");
+  if (categoryLinks.length === 0 || categorySections.length === 0) {
+    return;
+  }
+  menuQuickNavInitialized = true;
+
   const updateCategoryHighlight = () => {
     let currentId = categorySections[0].id;
     const offset = 160;
@@ -464,25 +387,43 @@ if (categoryLinks.length > 0 && categorySections.length > 0) {
 
   updateCategoryHighlight();
   window.addEventListener("scroll", updateCategoryHighlight);
-}
+};
 
-const animatedBlocks = document.querySelectorAll("[data-animate]");
+let scrollFadeObserver = null;
+const setupScrollAnimations = () => {
+  const animatedBlocks = document.querySelectorAll("[data-animate]");
+  if (animatedBlocks.length === 0) {
+    return;
+  }
+  if (!scrollFadeObserver) {
+    scrollFadeObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            scrollFadeObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2, rootMargin: "0px 0px -5% 0px" }
+    );
+  }
 
-if (animatedBlocks.length > 0) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("show");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.2, rootMargin: "0px 0px -5% 0px" }
-  );
+  animatedBlocks.forEach((item) => {
+    if (item.dataset.fadeObserved) {
+      return;
+    }
+    item.dataset.fadeObserved = "1";
+    scrollFadeObserver.observe(item);
+  });
+};
 
-  animatedBlocks.forEach((item) => observer.observe(item));
-}
+setupMenuQuickNav();
+setupScrollAnimations();
+window.addEventListener("monami:menu-rendered", () => {
+  setupMenuQuickNav();
+  setupScrollAnimations();
+});
 
 const bookingForm = document.querySelector(".booking-form-v2");
 if (bookingForm) {

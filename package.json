@@ -1,0 +1,12 @@
+{
+  "name": "monami-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "qr:menu": "node scripts/generate-qr-menu.mjs",
+    "prune:menu": "node scripts/prune-menu-assets.mjs"
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
