@@ -25,15 +25,20 @@ const branchData = {
   },
   naur: {
     displayName: "Наур",
-    phoneText: "+7 (900) 000-20-20",
-    phoneHref: "tel:+79000002020",
-    whatsappHref: "https://wa.me/79000002020",
+    phoneText: "+7 (964) 242-92-92",
+    phoneHref: "tel:+79642429292",
+    whatsappHref: "https://wa.me/79642429292",
     instagramUrl: "https://www.instagram.com/monami_naur/",
     instagramHandle: "@monami_naur",
-    address: "Наур, ул. Главная, 5",
-    hoursText: "Ежедневно 09:00 - 23:00",
-    mapsUrl: "https://maps.google.com/?q=43.6505,45.3119",
-    mapsEmbed: "https://maps.google.com/maps?q=43.6505,45.3119&z=14&output=embed",
+    address: "г. Наур, ул. Красная, 44 «а»",
+    hoursText: "Круглосуточно",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent("Наур, ул. Красная, 44а"),
+    mapsEmbed:
+      "https://maps.google.com/maps?q=" +
+      encodeURIComponent("Наур, ул. Красная, 44а") +
+      "&z=16&output=embed",
   },
 };
 const branchKeys = Object.keys(branchData);
@@ -207,9 +212,6 @@ const renderDishPage = () => {
     }
     const d = dishData[dishKey];
     if (!d) {
-      return null;
-    }
-    if (!d.hasLocalPhoto) {
       return null;
     }
     return d;

@@ -14,6 +14,22 @@
       categories: ["Сэндвичи и брускетта"],
     },
     { id: "cat-sweet", title: "Сладкая кухня", note: "", categories: ["Сладкая кухня"] },
+    { id: "cat-sides", title: "Гарниры", note: "", categories: ["Гарниры"] },
+    {
+      id: "cat-drinks",
+      title: "Напитки",
+      note: "Кофе, чай, лимонады и смузи",
+      subsections: [
+        { title: "Горячий кофе", categories: ["Горячий кофе"] },
+        { title: "Холодные молочные коктейли", categories: ["Холодные коктейли"] },
+        { title: "Фреши", categories: ["Фреши"] },
+        { title: "Холодный кофе, шоты и эспрессо-тоники", categories: ["Холодный кофе"] },
+        { title: "Тоники cold brew", categories: ["Тоники на основе cold brew"] },
+        { title: "Авторские чаи и глинтвейн", categories: ["Авторские чаи"] },
+        { title: "Лимонады", categories: ["Лимонады и мохито"] },
+        { title: "Смузи", categories: ["Смузи"] },
+      ],
+    },
   ];
 
   const esc = (s) =>
@@ -60,9 +76,6 @@
   const collectByCategories = (data, categories) => {
     const out = [];
     for (const [slug, dish] of Object.entries(data)) {
-      if (!dish.hasLocalPhoto) {
-        continue;
-      }
       if (categories.includes(dish.category)) {
         out.push([slug, dish]);
       }
@@ -99,7 +112,7 @@
           return "";
         }
         const note = section.note ? `<p class="menu-category-note">${esc(section.note)}</p>` : "";
-        return `<section id="${esc(section.id)}" class="menu-category" data-menu-section data-animate>
+        return `<section id="${esc(section.id)}" class="menu-category" data-menu-section>
             <div class="menu-category-head">
               <h2>${esc(section.title)}</h2>
               ${note}
@@ -113,7 +126,7 @@
         return "";
       }
       const note = section.note ? `<p class="menu-category-note">${esc(section.note)}</p>` : "";
-      return `<section id="${esc(section.id)}" class="menu-category" data-menu-section data-animate>
+      return `<section id="${esc(section.id)}" class="menu-category" data-menu-section>
           <div class="menu-category-head">
             <h2>${esc(section.title)}</h2>
             ${note}

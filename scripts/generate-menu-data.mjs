@@ -30,14 +30,14 @@ const I = {
     "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=1200&h=900&q=80",
 };
 
-/** Локальные фото блюд (assets/menu/…). Напитков в съёмке не было — для них остаётся Unsplash. */
+/** Полный список в `rows`; в сайт-пакет попадают только slug с записью здесь (остальное не экспортируется в menu-data.js). */
 const P = (file) => `assets/menu/${file}`;
 const PHOTO_OVERRIDES = {
   "anglijskij-zavtrak": P("WhatsApp_Image_2026-04-18_at_19.23.00__2_-2567ee9f-0eb8-4db2-bb40-442ef57f57a2.png"),
   "zavtrak-mani": P("WhatsApp_Image_2026-04-18_at_19.22.52-fbaf331b-7a52-4a44-a710-32abb3d781ac.png"),
   "zavtrak-losos-avokado": P("WhatsApp_Image_2026-04-18_at_19.22.59-44782ea4-3c02-4c4d-8445-2f4e71b20f8a.png"),
   "ovsjanka-s-jagodami": P("WhatsApp_Image_2026-04-18_at_19.23.22-90daf768-5824-4bad-9061-3ad0fb9e3a9a.png"),
-  "syrniki-smetana-smorodina": P("WhatsApp_Image_2026-04-18_at_19.23.03-becfeec4-12a4-4bb1-95b6-5c57c9406297.png"),
+  "syrniki-smetana-smorodina": P("menu-syrniki-smetana-smorodina.png"),
   "syrniki-kokos-jagody": P("WhatsApp_Image_2026-04-18_at_19.23.07__2_-5452913c-80d2-43ab-a337-fde4f924b1e8.png"),
   "fettuchini-kurica-griby": P("WhatsApp_Image_2026-04-18_at_19.23.16__1_-0bc6c541-04ce-4ebf-a2e9-7c996a3a3cf1.png"),
   "fettuchini-karbonara": P("WhatsApp_Image_2026-04-18_at_19.22.55__2_-ba22b8eb-e2f3-424d-9193-d53437a3de98.png"),
@@ -66,6 +66,45 @@ const PHOTO_OVERRIDES = {
   "vafli-nutella-morozhenoe": P("WhatsApp_Image_2026-04-18_at_19.22.57__2_-dbe23d96-7225-44a7-9082-4737a9cdbacc.png"),
   "vafli-kokos-dzhem": P("WhatsApp_Image_2026-04-18_at_19.23.15-bc302f36-24d8-4cf5-873b-189ce5982ca1.png"),
   "kasha-nutella-banan": P("WhatsApp_Image_2026-04-18_at_19.23.22__1_-50021a03-bd1c-4d2f-9eab-b38be8ac5172.png"),
+
+  "kapuchino": P("drink-kapuchino.png"),
+  "fljt-uajt": P("drink-fljt-uajt.png"),
+  "raf-klassicheskij": P("drink-raf-klassicheskij.png"),
+  "raf-s-urbechom": P("drink-raf-s-urbechom.png"),
+  "raf-citrusovyj": P("drink-raf-citrusovyj.png"),
+  "koktejl-chernichno-bananovyj": P("drink-koktejl-chernichno-bananovyj.png"),
+  "koktejl-klubnichno-bananovyj": P("drink-koktejl-klubnichno-bananovyj.png"),
+  "koktejl-klubnichnyj": P("drink-koktejl-klubnichnyj.png"),
+  "koktejl-molochnyj": P("drink-koktejl-molochnyj.png"),
+  "koktejl-bananovyj": P("drink-koktejl-bananovyj.png"),
+  "fresh-jabloko": P("drink-fresh-jabloko.png"),
+
+  "bumble-shot": P("menu-bumble-shot.png"),
+  "vitamin-shot": P("menu-vitamin-shot.png"),
+  "klassicheskij-tonik": P("menu-klassicheskij-tonik.png"),
+  "redbull-tonik": P("menu-redbull-tonik.png"),
+  "adrenalin-tonik": P("menu-adrenalin-tonik.png"),
+  "tonik-malina-cold-brew": P("menu-tonik-malina-cold-brew.png"),
+  "tonik-smorodina-cold-brew": P("menu-tonik-smorodina-cold-brew.png"),
+  "chaj-oblepiha": P("menu-chaj-oblepiha.png"),
+  "chaj-imbirno-malina": P("menu-chaj-imbirno-malina.png"),
+  "chaj-jagodnyj-avtorskyj": P("menu-chaj-jagodnyj-avtorskyj.png"),
+  "limonad-klubnichnyj": P("menu-limonad-klubnichnyj.png"),
+  "limonad-klassicheskij": P("menu-limonad-klassicheskij.png"),
+  "limonad-golubaja-laguna": P("menu-limonad-golubaja-laguna.png"),
+  "limonad-mango-marakuja": P("menu-limonad-mango-marakuja.png"),
+  "limonad-jagodnyj": P("menu-limonad-jagodnyj.png"),
+  "limonad-klubnika-apelsin": P("menu-limonad-klubnika-apelsin.png"),
+  "limonad-cvetochnaja-grusha": P("menu-limonad-cvetochnaja-grusha.png"),
+  "limonad-dynja-malina": P("menu-limonad-dynja-malina.png"),
+  "smuzi-pelikan": P("menu-smuzi-pelikan.png"),
+  "smuzi-sunrajz": P("menu-smuzi-sunrajz.png"),
+  "smuzi-vitaminnyj": P("menu-smuzi-vitaminnyj.png"),
+  "kartofel-fri": P("menu-kartofel-fri.png"),
+  "mjaso-po-tajski": P("menu-mjaso-po-tajski.png"),
+  "zharkoe-govjadina": P("menu-zharkoe-govjadina.png"),
+  "kartofel-po-derevenski": P("menu-kartofel-po-derevenski.png"),
+  "glintvejn": P("menu-glintvejn.png"),
 };
 
 /** @type {Array<[string, string, string, string, string, string, keyof typeof I]>} */
@@ -186,6 +225,24 @@ const rows = [
     "Куриное филе, рис, кукуруза, чеснок, помидоры черри, листья салата, фирменный соус.",
     "—",
     "590 ₽",
+    "main",
+  ],
+  [
+    "mjaso-po-tajski",
+    "Основные блюда",
+    "Мясо по-тайски",
+    "Обжаренная говядина с перцем, кабачком и соусом, подаётся с картофелем фри и соусом.",
+    "—",
+    "450 ₽",
+    "main",
+  ],
+  [
+    "zharkoe-govjadina",
+    "Основные блюда",
+    "Жаркое с говядиной и овощами",
+    "Тёплое жаркое с говядиной, болгарским перцем и соусом.",
+    "—",
+    "420 ₽",
     "main",
   ],
   [
@@ -369,6 +426,25 @@ const rows = [
     "—",
     "320 ₽",
     "sweet",
+  ],
+
+  [
+    "kartofel-fri",
+    "Гарниры",
+    "Картофель фри",
+    "Поджаристый картофель фри.",
+    "—",
+    "150 ₽",
+    "side",
+  ],
+  [
+    "kartofel-po-derevenski",
+    "Гарниры",
+    "Картофель по-деревенски",
+    "Картофельные дольки, запечённые со специями.",
+    "—",
+    "150 ₽",
+    "side",
   ],
 
   ["espresso", "Горячий кофе", "Эспрессо", "Классический эспрессо.", "36 мл", "150 ₽", "coffee"],
@@ -588,7 +664,7 @@ const rows = [
   [
     "chaj-imbirno-malina",
     "Авторские чаи",
-    "Имбирно-малиновый чай",
+    "Имбирно-малиновый",
     "Пряный чай с имбирём и малиной.",
     "1000 мл",
     "350 ₽",
@@ -707,7 +783,7 @@ const rows = [
   [
     "limonad-klubnichnyj",
     "Лимонады и мохито",
-    "Клубничный лимонад",
+    "Клубничный",
     "Освежающий клубничный лимонад.",
     "400 мл",
     "250 ₽",
@@ -716,7 +792,7 @@ const rows = [
   [
     "limonad-klassicheskij",
     "Лимонады и мохито",
-    "Классический лимонад",
+    "Классический",
     "Классический цитрусовый лимонад.",
     "400 мл",
     "250 ₽",
@@ -743,7 +819,7 @@ const rows = [
   [
     "limonad-jagodnyj",
     "Лимонады и мохито",
-    "Ягодный лимонад",
+    "Ягодный",
     "Лимонад с ягодным вкусом.",
     "400 мл",
     "250 ₽",
@@ -761,7 +837,7 @@ const rows = [
   [
     "limonad-klubnika-apelsin",
     "Лимонады и мохито",
-    "Клубника-апельсин",
+    "Клубника-Апельсин",
     "Лимонад с клубникой и апельсином.",
     "400 мл",
     "250 ₽",
@@ -796,13 +872,14 @@ const rows = [
   ],
 
   ["smuzi-pelikan", "Смузи", "Пеликан", "Авторский смузи «Пеликан».", "400 мл", "300 ₽", "smoothie"],
+  ["smuzi-sunrajz", "Смузи", "Сайнрайз", "Смузи «Сайнрайз».", "400 мл", "300 ₽", "smoothie"],
   ["smuzi-vitaminnyj", "Смузи", "Витаминный", "Витаминный фруктово-ягодный смузи.", "400 мл", "300 ₽", "smoothie"],
-  ["smuzi-sunrajz", "Смузи", "Санрайз", "Смузи «Санрайз».", "400 мл", "300 ₽", "smoothie"],
 ];
 
-const lines = rows.map(([slug, category, title, desc, weight, price, imgKey]) => {
-  const image = PHOTO_OVERRIDES[slug] ?? I[imgKey];
-  const hasLocalPhoto = Boolean(PHOTO_OVERRIDES[slug]);
+const exportedRows = rows.filter(([slug]) => PHOTO_OVERRIDES[slug]);
+
+const lines = exportedRows.map(([slug, category, title, desc, weight, price, imgKey]) => {
+  const image = PHOTO_OVERRIDES[slug];
   return `  ${JSON.stringify(slug)}: {
     category: ${JSON.stringify(category)},
     title: ${JSON.stringify(title)},
@@ -812,7 +889,6 @@ const lines = rows.map(([slug, category, title, desc, weight, price, imgKey]) =>
     allergens: [],
     image: ${JSON.stringify(image)},
     imageAlt: ${JSON.stringify(title)},
-    hasLocalPhoto: ${hasLocalPhoto},
   }`;
 });
 
@@ -823,4 +899,4 @@ ${lines.join(",\n")}
 `;
 
 fs.writeFileSync(path.join(root, "menu-data.js"), out, "utf8");
-console.log(`Wrote ${rows.length} positions to menu-data.js`);
+console.log(`Wrote ${exportedRows.length} positions to menu-data.js (${rows.length - exportedRows.length} без фото — не в сборке сайта)`);
