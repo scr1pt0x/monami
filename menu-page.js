@@ -38,6 +38,16 @@
       .replace(/</g, "&lt;")
       .replace(/"/g, "&quot;");
 
+  const getCurrentBranch = () => {
+    const branchFromQuery = new URLSearchParams(window.location.search).get("branch");
+    return branchFromQuery || localStorage.getItem("monami-branch") || "znamenskoe";
+  };
+
+  const filterByBranch = (data, branch) =>
+    Object.fromEntries(
+      Object.entries(data).filter(([, dish]) => !dish.branches || dish.branches.includes(branch))
+    );
+
   const thumbUrl = (src) => {
     if (!src || !src.includes(DISH_IMG_BASE)) {
       return src;
@@ -150,7 +160,7 @@
         "<p class=\"menu-load-error\">Не удалось загрузить данные меню. Обновите страницу или проверьте подключение.</p>";
       return;
     }
-    renderMenuBoard(root, data);
+    renderMenuBoard(root, filterByBranch(data, getCurrentBranch()));
   }
 
   if (document.readyState === "loading") {
@@ -158,4 +168,6 @@
   } else {
     initMenuPage();
   }
+
+  window.addEventListener("monami:branch-changed", initMenuPage);
 })();

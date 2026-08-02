@@ -175,11 +175,14 @@ const setBranch = (branchKey, options = {}) => {
     button.textContent = currentBranch.displayName;
     button.setAttribute("aria-label", `Сменить филиал: ${currentBranch.displayName}`);
   });
-  updateInternalLinksWithBranch(branchKey);
 
   if (updateUrl) {
     setBranchToUrl(branchKey);
   }
+
+  window.dispatchEvent(new CustomEvent("monami:branch-changed", { detail: { branchKey } }));
+  updateInternalLinksWithBranch(branchKey);
+  renderDishPage();
 
   if (branchModal) {
     branchModal.hidden = true;
@@ -217,7 +220,13 @@ const renderDishPage = () => {
     return d;
   };
 
-  const selectedDish = resolveDish();
+  const selectedDishCandidate = resolveDish();
+  const currentBranch = document.documentElement.getAttribute("data-branch") || readBranchFromQuery() || readBranchFromStorage();
+  const selectedDish =
+    selectedDishCandidate &&
+    (!selectedDishCandidate.branches || selectedDishCandidate.branches.includes(currentBranch))
+      ? selectedDishCandidate
+      : null;
 
   const titleNode = document.querySelector("[data-dish-title]");
   const categoryNode = document.querySelector("[data-dish-category]");
@@ -274,8 +283,6 @@ if (storedTheme) {
 } else {
   applyTheme("light");
 }
-renderDishPage();
-
 if (themeOptions.length > 0) {
   themeOptions.forEach((option) => {
     option.addEventListener("click", () => {
