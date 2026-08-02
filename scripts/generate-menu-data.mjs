@@ -37,6 +37,7 @@ const PHOTO_OVERRIDES = {
   "zavtrak-mani": P("WhatsApp_Image_2026-04-18_at_19.22.52-fbaf331b-7a52-4a44-a710-32abb3d781ac.png"),
   "zavtrak-losos-avokado": P("WhatsApp_Image_2026-04-18_at_19.22.59-44782ea4-3c02-4c4d-8445-2f4e71b20f8a.png"),
   "ovsjanka-s-jagodami": P("WhatsApp_Image_2026-04-18_at_19.23.22-90daf768-5824-4bad-9061-3ad0fb9e3a9a.png"),
+  "risovaja-kasha": P("menu-risovaja-kasha.png"),
   "syrniki-smetana-smorodina": P("menu-syrniki-smetana-smorodina.png"),
   "syrniki-kokos-jagody": P("WhatsApp_Image_2026-04-18_at_19.23.07__2_-5452913c-80d2-43ab-a337-fde4f924b1e8.png"),
   "fettuchini-kurica-griby": P("WhatsApp_Image_2026-04-18_at_19.23.16__1_-0bc6c541-04ce-4ebf-a2e9-7c996a3a3cf1.png"),
@@ -107,8 +108,16 @@ const PHOTO_OVERRIDES = {
   "kartofel-fri": P("menu-kartofel-fri.png"),
   "mjaso-po-tajski": P("menu-mjaso-po-tajski.png"),
   "zharkoe-govjadina": P("menu-zharkoe-govjadina.png"),
+  "hingalsh": P("menu-hingalsh.png"),
+  "chepalgsh": P("menu-chepalgsh.png"),
+  "arbuz": P("menu-arbuz.png"),
   "kartofel-po-derevenski": P("menu-kartofel-po-derevenski.png"),
   "glintvejn": P("menu-glintvejn.png"),
+};
+
+const BRANCH_OVERRIDES = {
+  hingalsh: ["naur"],
+  chepalgsh: ["naur"],
 };
 
 /** @type {Array<[string, string, string, string, string, string, keyof typeof I]>} */
@@ -147,6 +156,15 @@ const rows = [
     "Молочно-медовая овсянка с ванильным сахаром, свежие ягоды (клубника и банан), подаётся с миндальными лепестками.",
     "—",
     "320 ₽",
+    "breakfast",
+  ],
+  [
+    "risovaja-kasha",
+    "Завтраки",
+    "Рисовая каша",
+    "Рисовая каша со свежими ягодами и фруктами.",
+    "—",
+    "350 ₽",
     "breakfast",
   ],
   [
@@ -249,6 +267,8 @@ const rows = [
     "420 ₽",
     "main",
   ],
+  ["hingalsh", "Основные блюда", "Хингалш", "Традиционное блюдо чеченской кухни.", "—", "150 ₽", "main"],
+  ["chepalgsh", "Основные блюда", "Чепалгш", "Традиционное блюдо чеченской кухни.", "—", "150 ₽", "main"],
   [
     "bowl-semga",
     "Салаты",
@@ -431,6 +451,7 @@ const rows = [
     "320 ₽",
     "sweet",
   ],
+  ["arbuz", "Сладкая кухня", "Арбуз", "Свежий арбуз.", "—", "350 ₽", "sweet"],
 
   [
     "kartofel-fri",
@@ -884,6 +905,7 @@ const exportedRows = rows.filter(([slug]) => PHOTO_OVERRIDES[slug]);
 
 const lines = exportedRows.map(([slug, category, title, desc, weight, price, imgKey]) => {
   const image = PHOTO_OVERRIDES[slug];
+  const branches = BRANCH_OVERRIDES[slug];
   return `  ${JSON.stringify(slug)}: {
     category: ${JSON.stringify(category)},
     title: ${JSON.stringify(title)},
@@ -891,7 +913,7 @@ const lines = exportedRows.map(([slug, category, title, desc, weight, price, img
     weight: ${JSON.stringify(weight)},
     price: ${JSON.stringify(price)},
     allergens: [],
-    image: ${JSON.stringify(image)},
+${branches ? `    branches: ${JSON.stringify(branches)},\n` : ""}    image: ${JSON.stringify(image)},
     imageAlt: ${JSON.stringify(title)},
   }`;
 });
