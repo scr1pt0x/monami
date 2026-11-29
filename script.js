@@ -31,6 +31,16 @@ const branchData = {
 };
 
 const Monami = (() => {
+  if (document.querySelector(".topbar")) {
+    const currentPage = new URL(window.location.href);
+    // Old HTML used timestamped asset URLs, so its next load reaches this recovery code.
+    if (currentPage.searchParams.get("v") !== "20261129-2") {
+      currentPage.searchParams.set("v", "20261129-2");
+      window.location.replace(currentPage.href);
+    }
+    return;
+  }
+
   const branchKey = "monami-branch";
   const data = window.__MONAMI_DISH_DATA__ || {};
   const branchPickers = document.querySelectorAll("[data-branch-picker]");

@@ -1,6 +1,7 @@
 (() => {
   const board = document.querySelector("#monami-menu-board");
-  if (!board) return;
+  const search = document.querySelector("[data-menu-search]");
+  if (!board || !search) return;
 
   const categories = [
     { id: "cat-breakfast", label: "Завтраки", title: "Завтраки" },
@@ -31,7 +32,6 @@
   const status = document.querySelector("[data-menu-status]");
   const filters = document.querySelector("[data-menu-filters]");
   const drinkFilters = document.querySelector("[data-drink-filters]");
-  const search = document.querySelector("[data-menu-search]");
   const input = search.querySelector("input");
   const clear = search.querySelector("[data-search-clear]");
   const toolbar = document.querySelector(".menu-tools");
