@@ -48,7 +48,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "270 ₽",
     allergens: [],
     branches: ["naur"],
-    image: "assets/menu/menu-risovaja-kasha.png",
+    image: "assets/menu/naur-risovaja-kasha.jpg",
     imageAlt: "Рисовая каша",
   },
   "ahar-kasha": {
@@ -59,7 +59,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "310 ₽",
     allergens: [],
     branches: ["naur"],
-    image: "",
+    image: "assets/menu/naur-ahar-kasha.jpg",
     imageAlt: "1ахьар каша",
   },
   "syrniki-smetana-smorodina": {
@@ -90,7 +90,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "350 ₽",
     allergens: [],
     branches: ["naur"],
-    image: "",
+    image: "assets/menu/naur-siskal-to-beram.jpg",
     imageAlt: "Сискал т1о-берам",
   },
   "kurinyj-stejk": {
@@ -181,7 +181,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "330 ₽",
     allergens: [],
     branches: ["naur"],
-    image: "",
+    image: "assets/menu/naur-kurinyj-sup.jpg",
     imageAlt: "Куриный суп",
   },
   "sup-tom-jam-moreprodukty": {
@@ -202,7 +202,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "180 ₽",
     allergens: [],
     branches: ["naur"],
-    image: "assets/menu/menu-hingalsh.png",
+    image: "assets/menu/naur-hingalsh.jpg",
     imageAlt: "Хингал",
   },
   "chepalgsh": {
@@ -213,7 +213,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "180 ₽",
     allergens: [],
     branches: ["naur"],
-    image: "assets/menu/menu-chepalgsh.png",
+    image: "assets/menu/naur-chepalgsh.jpg",
     imageAlt: "Ч1епалг",
   },
   "bowl-krevetki": {

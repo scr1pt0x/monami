@@ -33,9 +33,12 @@ const I = {
 /** Фото для позиций, у которых есть собственное изображение. */
 const P = (file) => `assets/menu/${file}`;
 const PHOTO_OVERRIDES = {
-  "chepalgsh": P("menu-chepalgsh.png"),
-  "hingalsh": P("menu-hingalsh.png"),
-  "risovaja-kasha": P("menu-risovaja-kasha.png"),
+  "kurinyj-sup": P("naur-kurinyj-sup.jpg"),
+  "siskal-to-beram": P("naur-siskal-to-beram.jpg"),
+  "ahar-kasha": P("naur-ahar-kasha.jpg"),
+  "chepalgsh": P("naur-chepalgsh.jpg"),
+  "hingalsh": P("naur-hingalsh.jpg"),
+  "risovaja-kasha": P("naur-risovaja-kasha.jpg"),
   "anglijskij-zavtrak": P("WhatsApp_Image_2026-04-18_at_19.23.00__2_-2567ee9f-0eb8-4db2-bb40-442ef57f57a2.png"),
   "zavtrak-mani": P("WhatsApp_Image_2026-04-18_at_19.22.52-fbaf331b-7a52-4a44-a710-32abb3d781ac.png"),
   "zavtrak-losos-avokado": P("WhatsApp_Image_2026-04-18_at_19.22.59-44782ea4-3c02-4c4d-8445-2f4e71b20f8a.png"),
