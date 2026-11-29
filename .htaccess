@@ -1,5 +1,8 @@
 <IfModule mod_headers.c>
-    <FilesMatch "\.(html|css|js)$">
+    <FilesMatch "\.html$">
+        Header always set Cache-Control "no-store"
+    </FilesMatch>
+    <FilesMatch "\.(css|js)$">
         Header always set Cache-Control "no-cache, must-revalidate"
     </FilesMatch>
 </IfModule>

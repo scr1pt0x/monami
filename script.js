@@ -31,16 +31,7 @@ const branchData = {
 };
 
 const Monami = (() => {
-  const releaseVersion = "20261129-4";
-  if (document.querySelector(".topbar")) {
-    const currentPage = new URL(window.location.href);
-    // Old HTML used timestamped asset URLs, so its next load reaches this recovery code.
-    if (currentPage.searchParams.get("v") !== releaseVersion) {
-      currentPage.searchParams.set("v", releaseVersion);
-      window.location.replace(currentPage.href);
-    }
-    return;
-  }
+  if (!document.querySelector(".site-header")) return;
 
   const branchKey = "monami-branch";
   const data = window.__MONAMI_DISH_DATA__ || {};
@@ -91,7 +82,7 @@ const Monami = (() => {
   };
 
   function dishUrl(slug, context = {}) {
-    const links = new URLSearchParams({ item: slug, branch: activeBranch, v: releaseVersion });
+    const links = new URLSearchParams({ item: slug, branch: activeBranch });
     if (context.query) links.set("q", context.query);
     if (context.category) links.set("section", context.category);
     if (context.drink) links.set("drink", context.drink);
@@ -126,11 +117,11 @@ const Monami = (() => {
   function updatePageLinks() {
     document.querySelectorAll("a[href]").forEach((link) => {
       const href = link.getAttribute("href");
-      if (!/^(?:index|menu|dish|gallery|contacts|booking)\.html(?:[?#]|$)/.test(href)) return;
+      if (!/^(?:\.\/|(?:menu|dish|gallery|contacts|booking)\.html)(?:[?#]|$)/.test(href)) return;
       const url = new URL(href, window.location.href);
       if (!link.hasAttribute("data-fixed-branch")) url.searchParams.set("branch", activeBranch);
-      url.searchParams.set("v", releaseVersion);
-      link.setAttribute("href", `${url.pathname.split("/").at(-1)}${url.search}${url.hash}`);
+      const page = url.pathname.split("/").at(-1) || "./";
+      link.setAttribute("href", `${page}${url.search}${url.hash}`);
     });
   }
 
@@ -319,19 +310,25 @@ const Monami = (() => {
       photoLink.href = `${branchData[activeBranch].instagramUrl}${photo.post}`;
     }
 
+    function closeGallery() {
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    }
+
     gallery.addEventListener("click", (event) => {
       const tile = event.target.closest("[data-photo-index]");
       if (!tile) return;
       showPhoto(Number(tile.dataset.photoIndex));
       if (typeof dialog.showModal === "function") dialog.showModal();
-      else window.location.assign(image.src);
+      else dialog.setAttribute("open", "");
     });
     dialog.addEventListener("click", (event) => {
-      if (event.target === dialog || event.target.closest("[data-gallery-close]")) dialog.close();
+      if (event.target === dialog || event.target.closest("[data-gallery-close]")) closeGallery();
       const step = event.target.closest("[data-gallery-step]");
       if (step) showPhoto(index + Number(step.dataset.galleryStep));
     });
     dialog.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && typeof dialog.close !== "function") closeGallery();
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
         showPhoto(index + (event.key === "ArrowLeft" ? -1 : 1));
@@ -339,7 +336,7 @@ const Monami = (() => {
     });
 
     window.addEventListener("monami:branch-changed", () => {
-      if (dialog.open) dialog.close();
+      if (dialog.hasAttribute("open")) closeGallery();
       gallery.innerHTML = cafePhotos[activeBranch].map((photo, i) => `<button class="gallery-tile" type="button" data-photo-index="${i}" aria-label="Увеличить фото: ${escape(photo.title)}">
           <img src="${escape(photo.image)}" alt="" width="800" height="600" loading="lazy" decoding="async">
           <span>${escape(photo.title)}</span>
