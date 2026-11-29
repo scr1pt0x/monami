@@ -8,8 +8,8 @@ const branchData = {
     instagramHandle: "@monami.zn",
     address: "ул. Кадырова, 39",
     hoursText: "Круглосуточно",
-    mapsUrl: "https://maps.google.com/?q=43.1065,45.7440",
-    mapsEmbed: "https://maps.google.com/maps?q=43.1065,45.7440&z=14&output=embed",
+    mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=43.672252%2C45.110708",
+    mapsEmbed: "https://maps.google.com/maps?q=43.672252,45.110708&z=17&output=embed",
   },
   naur: {
     displayName: "Наур",
@@ -31,7 +31,7 @@ const branchData = {
 };
 
 const Monami = (() => {
-  const releaseVersion = "20261129-3";
+  const releaseVersion = "20261129-4";
   if (document.querySelector(".topbar")) {
     const currentPage = new URL(window.location.href);
     // Old HTML used timestamped asset URLs, so its next load reaches this recovery code.
@@ -48,6 +48,7 @@ const Monami = (() => {
   const themeButton = document.querySelector("[data-theme-toggle]");
   const params = new URLSearchParams(window.location.search);
   const validBranch = (key) => Object.hasOwn(branchData, key);
+  const menuBranchChoice = document.querySelector("[data-menu-branch-choice]");
 
   const readPreference = (key) => {
     try {
@@ -98,8 +99,15 @@ const Monami = (() => {
   }
 
   function dishCard(slug, dish, context = {}, brief = false) {
+    const thumbnails = dish.thumbnails || [];
+    const src = thumbnails[0]?.src || dish.image;
+    const srcset = thumbnails.map(({ src, width }) => `${src} ${width}w`).join(", ");
+    const sizes = brief
+      ? "(max-width: 620px) 46vw, (max-width: 1400px) 30vw, 415px"
+      : "(max-width: 620px) 46vw, (max-width: 1040px) 30vw, (max-width: 1400px) 23vw, 310px";
+    const responsive = srcset ? ` srcset="${escape(srcset)}" sizes="${sizes}"` : "";
     const image = dish.image ? `<div class="dish-photo">
-      <img src="${escape(dish.image)}" alt="" width="800" height="600" loading="lazy" decoding="async">
+      <img src="${escape(src)}"${responsive} alt="" width="800" height="600" loading="lazy" decoding="async">
     </div>` : "";
     const description = dish.desc && !brief ? `<p class="dish-desc">${escape(dish.desc)}</p>` : "";
     const volume = dish.weight && dish.weight !== "—"
@@ -138,6 +146,9 @@ const Monami = (() => {
     setLink("[data-branch-whatsapp]", branch.whatsappHref);
     setLink("[data-branch-instagram]", branch.instagramUrl);
     setLink("[data-branch-route]", branch.mapsUrl);
+    document.querySelectorAll("[data-branch-ready]").forEach((element) => { element.hidden = false; });
+    const bookingFallback = document.querySelector("[data-booking-fallback]");
+    if (bookingFallback) bookingFallback.hidden = true;
   }
 
   function renderFeatured() {
@@ -345,6 +356,12 @@ const Monami = (() => {
   branchPickers.forEach((picker) => picker.addEventListener("change", () => setBranch(picker.value)));
   renderLocations();
   renderGallery();
-  setBranch(activeBranch, false);
+  if (!menuBranchChoice || validBranch(requestedBranch)) {
+    setBranch(activeBranch, false);
+    if (menuBranchChoice) {
+      menuBranchChoice.hidden = true;
+      document.querySelector("[data-menu-content]").hidden = false;
+    }
+  }
   return { escape, dishCard, visibleDishes };
 })();

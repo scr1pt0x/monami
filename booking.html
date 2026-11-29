@@ -6,14 +6,14 @@
     <meta name="description" content="Забронировать столик в monami по телефону или в WhatsApp.">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
-    <link rel="stylesheet" href="theme.css?v=20261129-3">
+    <link rel="stylesheet" href="theme.css?v=20261129-4">
     <title>Бронирование — monami</title>
     <script>
       try {
         document.documentElement.dataset.theme = localStorage.getItem("monami-theme") === "dark" ? "dark" : "light";
       } catch {}
     </script>
-    <script defer src="script.js?v=20261129-3"></script>
+    <script defer src="script.js?v=20261129-4"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -30,7 +30,7 @@
 <a href="booking.html" aria-current="page">Бронь</a>
         </nav>
         <div class="header-actions">
-          <label class="branch-picker">
+          <label class="branch-picker" data-branch-ready hidden>
             <span class="sr-only">Филиал</span>
             <select data-branch-picker>
               <option value="znamenskoe">Знаменское</option>
@@ -46,14 +46,32 @@
     <main id="main" tabindex="-1">
 <section class="shell booking-layout">
         <div class="booking-copy">
-          <p class="eyebrow" data-branch-name>Знаменское</p>
+          <p class="eyebrow" data-branch-name data-branch-ready hidden></p>
           <h1>Бронь столика</h1>
           <p class="lede">Свяжитесь с администратором. Назовите время и количество гостей.</p>
-          <div class="actions">
-            <a class="button button-primary" href="tel:+79635941500" data-branch-phone>Позвонить</a>
-            <a class="button button-outline" href="https://wa.me/79635941500" data-branch-whatsapp target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+          <div data-branch-ready hidden>
+            <div class="actions">
+              <a class="button button-primary" data-branch-phone>Позвонить</a>
+              <a class="button button-outline" data-branch-whatsapp target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+            </div>
+            <a class="booking-phone" data-branch-phone data-branch-phone-text></a>
           </div>
-          <a class="booking-phone" href="tel:+79635941500" data-branch-phone data-branch-phone-text>+7 (963) 594-15-00</a>
+          <div class="booking-fallback" data-booking-fallback>
+            <section class="booking-rules">
+              <h2>Знаменское</h2>
+              <div class="actions">
+                <a class="button button-primary" href="tel:+79635941500">+7 (963) 594-15-00</a>
+                <a class="button button-outline" href="https://wa.me/79635941500" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp кофейни в Знаменском">WhatsApp</a>
+              </div>
+            </section>
+            <section class="booking-rules">
+              <h2>Наур</h2>
+              <div class="actions">
+                <a class="button button-primary" href="tel:+79642429292">+7 (964) 242-92-92</a>
+                <a class="button button-outline" href="https://wa.me/79642429292" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp кофейни в Науре">WhatsApp</a>
+              </div>
+            </section>
+          </div>
           <div class="booking-rules">
             <h2>Перед визитом</h2>
             <ul>
@@ -75,15 +93,15 @@
           </a>
           <p>Знаменское и Наур</p>
         </div>
-        <div class="footer-contact">
-          <strong data-branch-name>Знаменское</strong>
-          <span data-branch-address>ул. Кадырова, 39</span>
-          <span data-branch-hours>Круглосуточно</span>
+        <div class="footer-contact" data-branch-ready hidden>
+          <strong data-branch-name></strong>
+          <span data-branch-address></span>
+          <span data-branch-hours></span>
         </div>
-        <div class="footer-links">
-          <a href="tel:+79635941500" data-branch-phone data-branch-phone-text>+7 (963) 594-15-00</a>
-          <a href="https://wa.me/79635941500" data-branch-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a href="https://www.instagram.com/monami.zn/" data-branch-instagram target="_blank" rel="noopener noreferrer">Instagram</a>
+        <div class="footer-links" data-branch-ready hidden>
+          <a data-branch-phone data-branch-phone-text></a>
+          <a data-branch-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a data-branch-instagram target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
       </div>
     </footer>

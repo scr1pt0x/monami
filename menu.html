@@ -6,16 +6,16 @@
     <meta name="description" content="Меню monami с ценами, фотографиями и составом блюд. Выберите Наур или Знаменское.">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
-    <link rel="stylesheet" href="theme.css?v=20261129-3">
+    <link rel="stylesheet" href="theme.css?v=20261129-4">
     <title>Меню — monami</title>
     <script>
       try {
         document.documentElement.dataset.theme = localStorage.getItem("monami-theme") === "dark" ? "dark" : "light";
       } catch {}
     </script>
-    <script defer src="menu-data.js?v=20261129-3"></script>
-    <script defer src="script.js?v=20261129-3"></script>
-    <script defer src="menu-page.js?v=20261129-3"></script>
+    <script defer src="menu-data.js?v=20261129-4"></script>
+    <script defer src="script.js?v=20261129-4"></script>
+    <script defer src="menu-page.js?v=20261129-4"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -32,7 +32,7 @@
 <a href="booking.html">Бронь</a>
         </nav>
         <div class="header-actions">
-          <label class="branch-picker">
+          <label class="branch-picker" data-branch-ready hidden>
             <span class="sr-only">Филиал</span>
             <select data-branch-picker>
               <option value="znamenskoe">Знаменское</option>
@@ -46,30 +46,39 @@
       </div>
     </header>
     <main id="main" tabindex="-1">
-<section class="shell menu-intro">
-        <div>
-          <p class="eyebrow" data-branch-name>Знаменское</p>
-          <h1>Меню</h1>
+      <section class="shell page-heading menu-branch-choice" data-menu-branch-choice>
+        <h1>Выберите кофейню</h1>
+        <div class="actions">
+          <a class="button button-outline" href="menu.html?branch=znamenskoe&amp;v=20261129-4" data-fixed-branch>Знаменское</a>
+          <a class="button button-outline" href="menu.html?branch=naur&amp;v=20261129-4" data-fixed-branch>Наур</a>
         </div>
-        <form class="menu-search" role="search" data-menu-search>
-          <label class="sr-only" for="menu-query">Поиск по меню</label>
-          <input id="menu-query" name="q" type="search" placeholder="Например, сырники или латте" autocomplete="off" maxlength="120">
-          <button class="search-clear" type="button" data-search-clear hidden>Очистить</button>
-        </form>
+        <noscript><p>Для просмотра меню нужен JavaScript. <a href="contacts.html">Контакты кофеен</a></p></noscript>
       </section>
+      <div data-menu-content hidden>
+        <section class="shell menu-intro">
+          <div>
+            <p class="eyebrow" data-branch-name></p>
+            <h1>Меню</h1>
+          </div>
+          <form class="menu-search" role="search" data-menu-search>
+            <label class="sr-only" for="menu-query">Поиск по меню</label>
+            <input id="menu-query" name="q" type="search" placeholder="Например, сырники или латте" autocomplete="off" maxlength="120">
+            <button class="search-clear" type="button" data-search-clear hidden>Очистить</button>
+          </form>
+        </section>
 
-      <div class="menu-tools">
-        <div class="shell">
-          <nav class="filter-row" aria-label="Категории меню" data-menu-filters></nav>
-          <nav class="filter-row drink-filters" aria-label="Категории напитков" data-drink-filters hidden></nav>
+        <div class="menu-tools">
+          <div class="shell">
+            <nav class="filter-row" aria-label="Категории меню" data-menu-filters></nav>
+            <nav class="filter-row drink-filters" aria-label="Категории напитков" data-drink-filters hidden></nav>
+          </div>
         </div>
+
+        <section class="shell menu-results" aria-label="Позиции меню">
+          <p class="results-status" role="status" data-menu-status></p>
+          <div id="monami-menu-board"><p class="loading-message">Загружаем меню…</p></div>
+        </section>
       </div>
-
-      <section class="shell menu-results" aria-label="Позиции меню">
-        <p class="results-status" role="status" data-menu-status></p>
-        <div id="monami-menu-board"><p class="loading-message">Загружаем меню…</p></div>
-        <noscript><p>Включите JavaScript, чтобы открыть меню.</p></noscript>
-      </section>
     </main>
     <footer class="site-footer">
       <div class="shell footer-inner">
@@ -79,15 +88,15 @@
           </a>
           <p>Знаменское и Наур</p>
         </div>
-        <div class="footer-contact">
-          <strong data-branch-name>Знаменское</strong>
-          <span data-branch-address>ул. Кадырова, 39</span>
-          <span data-branch-hours>Круглосуточно</span>
+        <div class="footer-contact" data-branch-ready hidden>
+          <strong data-branch-name></strong>
+          <span data-branch-address></span>
+          <span data-branch-hours></span>
         </div>
-        <div class="footer-links">
-          <a href="tel:+79635941500" data-branch-phone data-branch-phone-text>+7 (963) 594-15-00</a>
-          <a href="https://wa.me/79635941500" data-branch-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a href="https://www.instagram.com/monami.zn/" data-branch-instagram target="_blank" rel="noopener noreferrer">Instagram</a>
+        <div class="footer-links" data-branch-ready hidden>
+          <a data-branch-phone data-branch-phone-text></a>
+          <a data-branch-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a data-branch-instagram target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
       </div>
     </footer>

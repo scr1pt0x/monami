@@ -1,7 +1,7 @@
 (() => {
   const board = document.querySelector("#monami-menu-board");
   const search = document.querySelector("[data-menu-search]");
-  if (!board || !search) return;
+  if (!board || !search || board.closest("[data-menu-content]")?.hidden) return;
 
   const categories = [
     { id: "cat-breakfast", label: "Завтраки", title: "Завтраки" },
@@ -28,7 +28,11 @@
   const allowed = (value, options) => options.some(({ id }) => id === value) ? value : "";
   const categoryFromHash = () => allowed(location.hash.slice(1), categories);
   const queryParams = () => new URLSearchParams(location.search);
-  const normalize = (text) => text.toLocaleLowerCase("ru").replace(/ё/g, "е").replace(/[^а-яa-z0-9]+/gi, " ").trim();
+  const normalize = (text) => text.toLocaleLowerCase("ru")
+    .replace(/ё/g, "е")
+    .replace(/(^|[^a-z0-9])[1iіӏ](?=[а-я])/g, "$1")
+    .replace(/[^а-яa-z0-9]+/g, " ")
+    .trim();
   const status = document.querySelector("[data-menu-status]");
   const filters = document.querySelector("[data-menu-filters]");
   const drinkFilters = document.querySelector("[data-drink-filters]");

@@ -8,6 +8,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "400 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.00__2_-2567ee9f-0eb8-4db2-bb40-442ef57f57a2.png",
+    thumbnails: [{"src":"assets/menu-thumbs/anglijskij-zavtrak-8a0317768387-384.jpg","width":384},{"src":"assets/menu-thumbs/anglijskij-zavtrak-8a0317768387-576.jpg","width":576}],
     imageAlt: "Английский завтрак",
   },
   "zavtrak-mani": {
@@ -18,6 +19,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "440 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.22.52-fbaf331b-7a52-4a44-a710-32abb3d781ac.png",
+    thumbnails: [{"src":"assets/menu-thumbs/zavtrak-mani-c552991b8f4a-384.jpg","width":384},{"src":"assets/menu-thumbs/zavtrak-mani-c552991b8f4a-576.jpg","width":576}],
     imageAlt: "ЗАВТРАК МАНИ",
   },
   "zavtrak-losos-avokado": {
@@ -28,6 +30,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "480 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.22.59-44782ea4-3c02-4c4d-8445-2f4e71b20f8a.png",
+    thumbnails: [{"src":"assets/menu-thumbs/zavtrak-losos-avokado-84d50217d324-384.jpg","width":384},{"src":"assets/menu-thumbs/zavtrak-losos-avokado-84d50217d324-576.jpg","width":576}],
     imageAlt: "Завтрак с лососем и авокадо",
   },
   "ovsjanka-s-jagodami": {
@@ -38,6 +41,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "340 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.22-90daf768-5824-4bad-9061-3ad0fb9e3a9a.png",
+    thumbnails: [{"src":"assets/menu-thumbs/ovsjanka-s-jagodami-b0ede7565b21-384.jpg","width":384},{"src":"assets/menu-thumbs/ovsjanka-s-jagodami-b0ede7565b21-576.jpg","width":576}],
     imageAlt: "Овсяная каша с ягодами",
   },
   "risovaja-kasha": {
@@ -49,6 +53,7 @@ window.__MONAMI_DISH_DATA__ = {
     allergens: [],
     branches: ["naur"],
     image: "assets/menu/naur-risovaja-kasha.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/risovaja-kasha-48dc19a53600-384.jpg","width":384},{"src":"assets/menu-thumbs/risovaja-kasha-48dc19a53600-576.jpg","width":576}],
     imageAlt: "Рисовая каша",
   },
   "ahar-kasha": {
@@ -60,6 +65,7 @@ window.__MONAMI_DISH_DATA__ = {
     allergens: [],
     branches: ["naur"],
     image: "assets/menu/naur-ahar-kasha.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/ahar-kasha-cd4ce10758c6-384.jpg","width":384},{"src":"assets/menu-thumbs/ahar-kasha-cd4ce10758c6-576.jpg","width":576}],
     imageAlt: "1ахьар каша",
   },
   "syrniki-smetana-smorodina": {
@@ -70,6 +76,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "370 ₽",
     allergens: [],
     image: "assets/menu/menu-syrniki-smetana-smorodina.png",
+    thumbnails: [{"src":"assets/menu-thumbs/syrniki-smetana-smorodina-550bac4afde0-384.jpg","width":384},{"src":"assets/menu-thumbs/syrniki-smetana-smorodina-550bac4afde0-576.jpg","width":576}],
     imageAlt: "Сырники со сметаной и смородиновым джемом",
   },
   "syrniki-kokos-jagody": {
@@ -80,6 +87,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "370 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.07__2_-5452913c-80d2-43ab-a337-fde4f924b1e8.png",
+    thumbnails: [{"src":"assets/menu-thumbs/syrniki-kokos-jagody-9692171718a9-384.jpg","width":384},{"src":"assets/menu-thumbs/syrniki-kokos-jagody-9692171718a9-576.jpg","width":576}],
     imageAlt: "Сырники с кокосовым кремом и свежими ягодами",
   },
   "siskal-to-beram": {
@@ -91,6 +99,7 @@ window.__MONAMI_DISH_DATA__ = {
     allergens: [],
     branches: ["naur"],
     image: "assets/menu/naur-siskal-to-beram.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/siskal-to-beram-71abf7e4ebb9-384.jpg","width":384},{"src":"assets/menu-thumbs/siskal-to-beram-71abf7e4ebb9-576.jpg","width":576}],
     imageAlt: "Сискал т1о-берам",
   },
   "kurinyj-stejk": {
@@ -101,6 +110,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "620 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.21__2_-7de80242-706c-4a82-8d42-a274aea8fd20.png",
+    thumbnails: [{"src":"assets/menu-thumbs/kurinyj-stejk-dd461f9b5de4-384.jpg","width":384},{"src":"assets/menu-thumbs/kurinyj-stejk-dd461f9b5de4-576.jpg","width":576}],
     imageAlt: "Куриный стейк",
   },
   "mjaso-po-tajski": {
@@ -111,6 +121,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "470 ₽",
     allergens: [],
     image: "assets/menu/menu-mjaso-po-tajski.png",
+    thumbnails: [{"src":"assets/menu-thumbs/mjaso-po-tajski-09d6245da2e6-384.jpg","width":384},{"src":"assets/menu-thumbs/mjaso-po-tajski-09d6245da2e6-576.jpg","width":576}],
     imageAlt: "Мясо по-тайски",
   },
   "fettuchini-kurica-griby": {
@@ -121,6 +132,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "370 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.16__1_-0bc6c541-04ce-4ebf-a2e9-7c996a3a3cf1.png",
+    thumbnails: [{"src":"assets/menu-thumbs/fettuchini-kurica-griby-e30cac80833e-384.jpg","width":384},{"src":"assets/menu-thumbs/fettuchini-kurica-griby-e30cac80833e-576.jpg","width":576}],
     imageAlt: "Фетучини с курицей и грибами",
   },
   "fettuchini-karbonara": {
@@ -131,6 +143,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "350 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.22.55__2_-ba22b8eb-e2f3-424d-9193-d53437a3de98.png",
+    thumbnails: [{"src":"assets/menu-thumbs/fettuchini-karbonara-72077014088f-384.jpg","width":384},{"src":"assets/menu-thumbs/fettuchini-karbonara-72077014088f-576.jpg","width":576}],
     imageAlt: "Фетучини карбонара",
   },
   "fettuchini-krevetki": {
@@ -141,6 +154,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "440 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.22.56-c91cbf6a-4c55-4568-b362-2cdfe1268b33.png",
+    thumbnails: [{"src":"assets/menu-thumbs/fettuchini-krevetki-dd72f7853dab-384.jpg","width":384},{"src":"assets/menu-thumbs/fettuchini-krevetki-dd72f7853dab-576.jpg","width":576}],
     imageAlt: "Фетучини с креветками",
   },
   "udon-kurica": {
@@ -151,6 +165,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "380 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.20-c05e9231-20cf-4be4-aef7-99ef6ac01d90.png",
+    thumbnails: [{"src":"assets/menu-thumbs/udon-kurica-6da5ac605342-384.jpg","width":384},{"src":"assets/menu-thumbs/udon-kurica-6da5ac605342-576.jpg","width":576}],
     imageAlt: "Удон с курицей",
   },
   "udon-krevetki": {
@@ -161,6 +176,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "440 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.22.54__1_-52c97df7-da72-42c1-a976-8d648c8763fb.png",
+    thumbnails: [{"src":"assets/menu-thumbs/udon-krevetki-406ace059a82-384.jpg","width":384},{"src":"assets/menu-thumbs/udon-krevetki-406ace059a82-576.jpg","width":576}],
     imageAlt: "Удон с креветками",
   },
   "zharkoe-govjadina": {
@@ -171,6 +187,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "440 ₽",
     allergens: [],
     image: "assets/menu/menu-zharkoe-govjadina.png",
+    thumbnails: [{"src":"assets/menu-thumbs/zharkoe-govjadina-f36c1ffbe925-384.jpg","width":384},{"src":"assets/menu-thumbs/zharkoe-govjadina-f36c1ffbe925-576.jpg","width":576}],
     imageAlt: "Жаркое с говядиной и овощами",
   },
   "kurinyj-sup": {
@@ -182,6 +199,7 @@ window.__MONAMI_DISH_DATA__ = {
     allergens: [],
     branches: ["naur"],
     image: "assets/menu/naur-kurinyj-sup.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/kurinyj-sup-c7d5c32d5a6a-384.jpg","width":384},{"src":"assets/menu-thumbs/kurinyj-sup-c7d5c32d5a6a-576.jpg","width":576}],
     imageAlt: "Куриный суп",
   },
   "sup-tom-jam-moreprodukty": {
@@ -192,6 +210,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "490 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.07__1_-618acfa1-6736-412a-8331-2b5dfb98f600.png",
+    thumbnails: [{"src":"assets/menu-thumbs/sup-tom-jam-moreprodukty-e0aaf52385b0-384.jpg","width":384},{"src":"assets/menu-thumbs/sup-tom-jam-moreprodukty-e0aaf52385b0-576.jpg","width":576}],
     imageAlt: "Суп Том-ям с морепродуктами",
   },
   "hingalsh": {
@@ -203,6 +222,7 @@ window.__MONAMI_DISH_DATA__ = {
     allergens: [],
     branches: ["naur"],
     image: "assets/menu/naur-hingalsh.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/hingalsh-e8e1e1bc5ded-384.jpg","width":384},{"src":"assets/menu-thumbs/hingalsh-e8e1e1bc5ded-576.jpg","width":576}],
     imageAlt: "Хингал",
   },
   "chepalgsh": {
@@ -214,6 +234,7 @@ window.__MONAMI_DISH_DATA__ = {
     allergens: [],
     branches: ["naur"],
     image: "assets/menu/naur-chepalgsh.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/chepalgsh-55e60e132b88-384.jpg","width":384},{"src":"assets/menu-thumbs/chepalgsh-55e60e132b88-576.jpg","width":576}],
     imageAlt: "Ч1епалг",
   },
   "bowl-krevetki": {
@@ -224,6 +245,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "390 ₽",
     allergens: [],
     image: "assets/menu/menu-bowl-krevetki.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/bowl-krevetki-9b10e0e42027-384.jpg","width":384},{"src":"assets/menu-thumbs/bowl-krevetki-9b10e0e42027-576.jpg","width":576}],
     imageAlt: "БОУЛ С КРЕВЕТКАМИ",
   },
   "bowl-semga": {
@@ -234,6 +256,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "490 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.22.54-456851ec-d99f-4232-b1f6-c90a7745a0ec.png",
+    thumbnails: [{"src":"assets/menu-thumbs/bowl-semga-2a75d26349e9-384.jpg","width":384},{"src":"assets/menu-thumbs/bowl-semga-2a75d26349e9-576.jpg","width":576}],
     imageAlt: "Боул с сёмгой",
   },
   "bowl-kurica-brokkoli": {
@@ -244,6 +267,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "320 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.19__1_-862169cf-3bf6-4ecb-b3f6-ea34587a61e6.png",
+    thumbnails: [{"src":"assets/menu-thumbs/bowl-kurica-brokkoli-9a5d9007fa5f-384.jpg","width":384},{"src":"assets/menu-thumbs/bowl-kurica-brokkoli-9a5d9007fa5f-576.jpg","width":576}],
     imageAlt: "Боул с курицей и брокколи",
   },
   "bowl-lajm": {
@@ -254,6 +278,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "350 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.20__3_-40b8adda-96d7-4f31-993a-8d131128e7ba.png",
+    thumbnails: [{"src":"assets/menu-thumbs/bowl-lajm-ad32f6e8520b-384.jpg","width":384},{"src":"assets/menu-thumbs/bowl-lajm-ad32f6e8520b-576.jpg","width":576}],
     imageAlt: "БОУЛ С ЛАЙМОМ",
   },
   "salat-grecheskij-sirtaki": {
@@ -264,6 +289,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "290 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.18-970fe8d1-a3d2-47b8-96fe-74533d247646.png",
+    thumbnails: [{"src":"assets/menu-thumbs/salat-grecheskij-sirtaki-7fbb0990d971-384.jpg","width":384},{"src":"assets/menu-thumbs/salat-grecheskij-sirtaki-7fbb0990d971-576.jpg","width":576}],
     imageAlt: "Салат греческий с сиртаки",
   },
   "salat-cezar-kurica": {
@@ -274,6 +300,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "350 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.22.56__2_-63c4a934-f466-4c13-9802-8a2b38f008d4.png",
+    thumbnails: [{"src":"assets/menu-thumbs/salat-cezar-kurica-9bce0c4ab931-384.jpg","width":384},{"src":"assets/menu-thumbs/salat-cezar-kurica-9bce0c4ab931-576.jpg","width":576}],
     imageAlt: "Салат цезарь с курицей",
   },
   "salat-cezar-krevetki": {
@@ -284,6 +311,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "370 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.22.57-9f53ffa1-38e0-49ee-94d5-27d991067bc1.png",
+    thumbnails: [{"src":"assets/menu-thumbs/salat-cezar-krevetki-1c32e4855a28-384.jpg","width":384},{"src":"assets/menu-thumbs/salat-cezar-krevetki-1c32e4855a28-576.jpg","width":576}],
     imageAlt: "Салат цезарь с креветками",
   },
   "salat-hrustjaschie-baklazhany": {
@@ -294,6 +322,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "350 ₽",
     allergens: [],
     image: "assets/menu/menu-salat-hrustjaschie-baklazhany.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/salat-hrustjaschie-baklazhany-242b6bbb3119-384.jpg","width":384},{"src":"assets/menu-thumbs/salat-hrustjaschie-baklazhany-242b6bbb3119-576.jpg","width":576}],
     imageAlt: "Салат с хрустящими баклажанами",
   },
   "brusketta-s-jajcom": {
@@ -304,6 +333,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "290 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.19__2_-bd8bc5a6-0544-47b5-a300-deba7b6787b9.png",
+    thumbnails: [{"src":"assets/menu-thumbs/brusketta-s-jajcom-43e0e21f34af-384.jpg","width":384},{"src":"assets/menu-thumbs/brusketta-s-jajcom-43e0e21f34af-576.jpg","width":576}],
     imageAlt: "Брускетта с яйцом",
   },
   "brusketta-s-lososem": {
@@ -314,6 +344,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "390 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.20__1_-e733ef23-2643-4868-89d7-0037cc832895.png",
+    thumbnails: [{"src":"assets/menu-thumbs/brusketta-s-lososem-81dd7c39af82-384.jpg","width":384},{"src":"assets/menu-thumbs/brusketta-s-lososem-81dd7c39af82-576.jpg","width":576}],
     imageAlt: "Брускетта с лососем",
   },
   "brusketta-s-mocarelloj": {
@@ -324,6 +355,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "290 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.21-96502f80-7d89-4279-89ac-1d8b678206c6.png",
+    thumbnails: [{"src":"assets/menu-thumbs/brusketta-s-mocarelloj-5e46b5c07e14-384.jpg","width":384},{"src":"assets/menu-thumbs/brusketta-s-mocarelloj-5e46b5c07e14-576.jpg","width":576}],
     imageAlt: "Брускетта с моцареллой",
   },
   "sendvich-kurica": {
@@ -334,6 +366,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "340 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.05__2_-9bba4dd0-2112-412f-aad4-9bb32ac1e527.png",
+    thumbnails: [{"src":"assets/menu-thumbs/sendvich-kurica-7551f6d87463-384.jpg","width":384},{"src":"assets/menu-thumbs/sendvich-kurica-7551f6d87463-576.jpg","width":576}],
     imageAlt: "Сэндвич с курицей",
   },
   "sendvich-losos": {
@@ -344,6 +377,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "430 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.05__1_-f0114951-e39c-4785-944e-c6b14fa7a795.png",
+    thumbnails: [{"src":"assets/menu-thumbs/sendvich-losos-6ebb021e85e9-384.jpg","width":384},{"src":"assets/menu-thumbs/sendvich-losos-6ebb021e85e9-576.jpg","width":576}],
     imageAlt: "Сэндвич с лососем",
   },
   "chiabatta": {
@@ -354,6 +388,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "330 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.06-5278a55a-9b53-4dd0-93ac-4d0b6d3277ae.png",
+    thumbnails: [{"src":"assets/menu-thumbs/chiabatta-a3867b8151b7-384.jpg","width":384},{"src":"assets/menu-thumbs/chiabatta-a3867b8151b7-576.jpg","width":576}],
     imageAlt: "Чиабатта",
   },
   "burger-monami": {
@@ -364,6 +399,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "430 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.07-7b2aa81a-7a72-4f78-96a5-6b2e46ca77b5.png",
+    thumbnails: [{"src":"assets/menu-thumbs/burger-monami-01ed7a819f62-384.jpg","width":384},{"src":"assets/menu-thumbs/burger-monami-01ed7a819f62-576.jpg","width":576}],
     imageAlt: "Бургер MONAMI",
   },
   "burger-monami-kurinyj": {
@@ -374,6 +410,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "420 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.06__1_-6925b3fa-0f1f-4dbe-940c-3ba6c97f03d8.png",
+    thumbnails: [{"src":"assets/menu-thumbs/burger-monami-kurinyj-d8e22e200e10-384.jpg","width":384},{"src":"assets/menu-thumbs/burger-monami-kurinyj-d8e22e200e10-576.jpg","width":576}],
     imageAlt: "Бургер monami куриный",
   },
   "pankeiki-bananovyj-krem": {
@@ -384,6 +421,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "350 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.14-6e69e8c8-d373-476c-aff4-d9bd9a823fb3.png",
+    thumbnails: [{"src":"assets/menu-thumbs/pankeiki-bananovyj-krem-310d9be1b674-384.jpg","width":384},{"src":"assets/menu-thumbs/pankeiki-bananovyj-krem-310d9be1b674-576.jpg","width":576}],
     imageAlt: "Панкейки с банановым кремом",
   },
   "pankeiki-kokosovyj-krem": {
@@ -394,6 +432,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "350 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.22__2_-b392c867-51f4-4382-b147-a0539d13c271.png",
+    thumbnails: [{"src":"assets/menu-thumbs/pankeiki-kokosovyj-krem-accbc9b400a2-384.jpg","width":384},{"src":"assets/menu-thumbs/pankeiki-kokosovyj-krem-accbc9b400a2-576.jpg","width":576}],
     imageAlt: "Панкейки с кокосовым кремом",
   },
   "vafli-nutella-morozhenoe": {
@@ -404,6 +443,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "440 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.22.57__2_-dbe23d96-7225-44a7-9082-4737a9cdbacc.png",
+    thumbnails: [{"src":"assets/menu-thumbs/vafli-nutella-morozhenoe-7df2ef127c1c-384.jpg","width":384},{"src":"assets/menu-thumbs/vafli-nutella-morozhenoe-7df2ef127c1c-576.jpg","width":576}],
     imageAlt: "Вафли с Нутеллой и ванильным мороженым",
   },
   "vafli-kokos-dzhem": {
@@ -414,6 +454,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "440 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.15-bc302f36-24d8-4cf5-873b-189ce5982ca1.png",
+    thumbnails: [{"src":"assets/menu-thumbs/vafli-kokos-dzhem-2403d35077b1-384.jpg","width":384},{"src":"assets/menu-thumbs/vafli-kokos-dzhem-2403d35077b1-576.jpg","width":576}],
     imageAlt: "Вафли с кокосовым кремом и ягодным джемом",
   },
   "pankeiki-nutella": {
@@ -424,6 +465,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "350 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.13-90a6018a-f370-49d8-a34f-2ecd7cd454a1.png",
+    thumbnails: [{"src":"assets/menu-thumbs/pankeiki-nutella-99947ecfa861-384.jpg","width":384},{"src":"assets/menu-thumbs/pankeiki-nutella-99947ecfa861-576.jpg","width":576}],
     imageAlt: "Панкейки с Нутеллой",
   },
   "kasha-nutella-banan": {
@@ -434,6 +476,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "320 ₽",
     allergens: [],
     image: "assets/menu/WhatsApp_Image_2026-04-18_at_19.23.22__1_-50021a03-bd1c-4d2f-9eab-b38be8ac5172.png",
+    thumbnails: [{"src":"assets/menu-thumbs/kasha-nutella-banan-d70ced8217d2-384.jpg","width":384},{"src":"assets/menu-thumbs/kasha-nutella-banan-d70ced8217d2-576.jpg","width":576}],
     imageAlt: "Каша с Нутеллой и бананом",
   },
   "kartofel-fri": {
@@ -444,6 +487,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "180 ₽",
     allergens: [],
     image: "assets/menu/menu-kartofel-fri.png",
+    thumbnails: [{"src":"assets/menu-thumbs/kartofel-fri-e0ba21b5f186-384.jpg","width":384},{"src":"assets/menu-thumbs/kartofel-fri-e0ba21b5f186-576.jpg","width":576}],
     imageAlt: "Картофель фри",
   },
   "kartofel-po-derevenski": {
@@ -454,6 +498,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "180 ₽",
     allergens: [],
     image: "assets/menu/menu-kartofel-po-derevenski.png",
+    thumbnails: [{"src":"assets/menu-thumbs/kartofel-po-derevenski-ab7e0ab90080-384.jpg","width":384},{"src":"assets/menu-thumbs/kartofel-po-derevenski-ab7e0ab90080-576.jpg","width":576}],
     imageAlt: "Картофель по-деревенски",
   },
   "sous-ketchup": {
@@ -464,6 +509,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "50 ₽",
     allergens: [],
     image: "assets/menu/menu-sous-ketchup.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/sous-ketchup-7d3d45e4bde9-384.jpg","width":384},{"src":"assets/menu-thumbs/sous-ketchup-7d3d45e4bde9-576.jpg","width":576}],
     imageAlt: "Соус кетчуп",
   },
   "sous-cezar": {
@@ -474,6 +520,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "60 ₽",
     allergens: [],
     image: "assets/menu/menu-sous-cezar.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/sous-cezar-200a78e812c3-384.jpg","width":384},{"src":"assets/menu-thumbs/sous-cezar-200a78e812c3-576.jpg","width":576}],
     imageAlt: "Соус цезарь",
   },
   "sous-kislo-sladkij": {
@@ -484,6 +531,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "50 ₽",
     allergens: [],
     image: "assets/menu/menu-sous-kislo-sladkij.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/sous-kislo-sladkij-8709dfbbe635-384.jpg","width":384},{"src":"assets/menu-thumbs/sous-kislo-sladkij-8709dfbbe635-576.jpg","width":576}],
     imageAlt: "Кисло-сладкий соус",
   },
   "sous-syrnyj": {
@@ -494,6 +542,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "50 ₽",
     allergens: [],
     image: "assets/menu/menu-sous-syrnyj.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/sous-syrnyj-ccd29283ec75-384.jpg","width":384},{"src":"assets/menu-thumbs/sous-syrnyj-ccd29283ec75-576.jpg","width":576}],
     imageAlt: "Сырный соус",
   },
   "obzharennyj-hleb": {
@@ -504,6 +553,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "40 ₽",
     allergens: [],
     image: "assets/menu/menu-obzharennyj-hleb.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/obzharennyj-hleb-06c2f4870aec-384.jpg","width":384},{"src":"assets/menu-thumbs/obzharennyj-hleb-06c2f4870aec-576.jpg","width":576}],
     imageAlt: "Обжаренный хлеб",
   },
   "espresso": {
@@ -514,6 +564,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "190 ₽",
     allergens: [],
     image: "assets/menu/menu-espresso.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/espresso-8ed9de50fd4d-384.jpg","width":384},{"src":"assets/menu-thumbs/espresso-8ed9de50fd4d-576.jpg","width":576}],
     imageAlt: "Эспрессо",
   },
   "amerikano": {
@@ -524,6 +575,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "230 ₽",
     allergens: [],
     image: "assets/menu/menu-amerikano.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/amerikano-3fd6bf6357e4-384.jpg","width":384},{"src":"assets/menu-thumbs/amerikano-3fd6bf6357e4-576.jpg","width":576}],
     imageAlt: "Американо",
   },
   "latte": {
@@ -534,6 +586,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "260 ₽",
     allergens: [],
     image: "assets/menu/menu-latte.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/latte-6e58f20d698d-384.jpg","width":384},{"src":"assets/menu-thumbs/latte-6e58f20d698d-576.jpg","width":576}],
     imageAlt: "Латте",
   },
   "kapuchino": {
@@ -544,6 +597,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "280 ₽",
     allergens: [],
     image: "assets/menu/drink-kapuchino.png",
+    thumbnails: [{"src":"assets/menu-thumbs/kapuchino-2efaa7764fa2-384.jpg","width":384},{"src":"assets/menu-thumbs/kapuchino-2efaa7764fa2-576.jpg","width":576}],
     imageAlt: "Капучино",
   },
   "fljt-uajt": {
@@ -554,6 +608,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "270 ₽",
     allergens: [],
     image: "assets/menu/drink-fljt-uajt.png",
+    thumbnails: [{"src":"assets/menu-thumbs/fljt-uajt-b04e970fdc91-384.jpg","width":384},{"src":"assets/menu-thumbs/fljt-uajt-b04e970fdc91-576.jpg","width":576}],
     imageAlt: "Флэт уайт",
   },
   "raf-klassicheskij": {
@@ -564,6 +619,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "300 ₽",
     allergens: [],
     image: "assets/menu/drink-raf-klassicheskij.png",
+    thumbnails: [{"src":"assets/menu-thumbs/raf-klassicheskij-3c767f0a3c7a-384.jpg","width":384},{"src":"assets/menu-thumbs/raf-klassicheskij-3c767f0a3c7a-576.jpg","width":576}],
     imageAlt: "Раф классический",
   },
   "raf-s-urbechom": {
@@ -574,6 +630,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "330 ₽",
     allergens: [],
     image: "assets/menu/drink-raf-s-urbechom.png",
+    thumbnails: [{"src":"assets/menu-thumbs/raf-s-urbechom-9a1fce6fb874-384.jpg","width":384},{"src":"assets/menu-thumbs/raf-s-urbechom-9a1fce6fb874-576.jpg","width":576}],
     imageAlt: "Раф с урбечом",
   },
   "raf-citrusovyj": {
@@ -584,6 +641,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "330 ₽",
     allergens: [],
     image: "assets/menu/drink-raf-citrusovyj.png",
+    thumbnails: [{"src":"assets/menu-thumbs/raf-citrusovyj-1ec91db16484-384.jpg","width":384},{"src":"assets/menu-thumbs/raf-citrusovyj-1ec91db16484-576.jpg","width":576}],
     imageAlt: "Раф цитрусовый",
   },
   "voronka-v60": {
@@ -594,6 +652,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "350 ₽",
     allergens: [],
     image: "assets/menu/menu-voronka-v60.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/voronka-v60-bc900dc396dc-384.jpg","width":384},{"src":"assets/menu-thumbs/voronka-v60-bc900dc396dc-576.jpg","width":576}],
     imageAlt: "Воронка V60",
   },
   "gorjachij-shokolad": {
@@ -604,6 +663,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "280 ₽",
     allergens: [],
     image: "assets/menu/menu-gorjachij-shokolad.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/gorjachij-shokolad-b9a99677cb91-384.jpg","width":384},{"src":"assets/menu-thumbs/gorjachij-shokolad-b9a99677cb91-576.jpg","width":576}],
     imageAlt: "Горячий шоколад",
   },
   "koktejl-chernichno-bananovyj": {
@@ -614,6 +674,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "310 ₽",
     allergens: [],
     image: "assets/menu/drink-koktejl-chernichno-bananovyj.png",
+    thumbnails: [{"src":"assets/menu-thumbs/koktejl-chernichno-bananovyj-44a6fb7e6b96-384.jpg","width":384},{"src":"assets/menu-thumbs/koktejl-chernichno-bananovyj-44a6fb7e6b96-576.jpg","width":576}],
     imageAlt: "Чернично-банановый",
   },
   "koktejl-klubnichno-bananovyj": {
@@ -624,6 +685,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "310 ₽",
     allergens: [],
     image: "assets/menu/drink-koktejl-klubnichno-bananovyj.png",
+    thumbnails: [{"src":"assets/menu-thumbs/koktejl-klubnichno-bananovyj-3db9e4f23eb0-384.jpg","width":384},{"src":"assets/menu-thumbs/koktejl-klubnichno-bananovyj-3db9e4f23eb0-576.jpg","width":576}],
     imageAlt: "Клубнично-банановый",
   },
   "koktejl-shokoladno-bananovyj": {
@@ -634,6 +696,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "310 ₽",
     allergens: [],
     image: "assets/menu/menu-koktejl-shokoladno-bananovyj.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/koktejl-shokoladno-bananovyj-a6926e1c1445-384.jpg","width":384},{"src":"assets/menu-thumbs/koktejl-shokoladno-bananovyj-a6926e1c1445-576.jpg","width":576}],
     imageAlt: "Шоколадно-банановый",
   },
   "koktejl-shokoladnyj": {
@@ -644,6 +707,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "310 ₽",
     allergens: [],
     image: "assets/menu/menu-koktejl-shokoladnyj.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/koktejl-shokoladnyj-731d5c661539-384.jpg","width":384},{"src":"assets/menu-thumbs/koktejl-shokoladnyj-731d5c661539-576.jpg","width":576}],
     imageAlt: "Шоколадный",
   },
   "koktejl-klubnichnyj": {
@@ -654,6 +718,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "310 ₽",
     allergens: [],
     image: "assets/menu/drink-koktejl-klubnichnyj.png",
+    thumbnails: [{"src":"assets/menu-thumbs/koktejl-klubnichnyj-1f6e543b975e-384.jpg","width":384},{"src":"assets/menu-thumbs/koktejl-klubnichnyj-1f6e543b975e-576.jpg","width":576}],
     imageAlt: "Клубничный",
   },
   "koktejl-bananovyj": {
@@ -664,6 +729,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "310 ₽",
     allergens: [],
     image: "assets/menu/drink-koktejl-bananovyj.png",
+    thumbnails: [{"src":"assets/menu-thumbs/koktejl-bananovyj-a7a71eb788b4-384.jpg","width":384},{"src":"assets/menu-thumbs/koktejl-bananovyj-a7a71eb788b4-576.jpg","width":576}],
     imageAlt: "Банановый",
   },
   "koktejl-molochnyj": {
@@ -674,6 +740,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "300 ₽",
     allergens: [],
     image: "assets/menu/drink-koktejl-molochnyj.png",
+    thumbnails: [{"src":"assets/menu-thumbs/koktejl-molochnyj-a7a71eb788b4-384.jpg","width":384},{"src":"assets/menu-thumbs/koktejl-molochnyj-a7a71eb788b4-576.jpg","width":576}],
     imageAlt: "Молочный",
   },
   "fresh-jabloko": {
@@ -684,6 +751,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "350 ₽",
     allergens: [],
     image: "assets/menu/drink-fresh-jabloko.png",
+    thumbnails: [{"src":"assets/menu-thumbs/fresh-jabloko-dc9a73d86d23-384.jpg","width":384},{"src":"assets/menu-thumbs/fresh-jabloko-dc9a73d86d23-576.jpg","width":576}],
     imageAlt: "Яблочный",
   },
   "fresh-apelsin": {
@@ -694,6 +762,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "350 ₽",
     allergens: [],
     image: "assets/menu/drink-fresh-apelsin.png",
+    thumbnails: [{"src":"assets/menu-thumbs/fresh-apelsin-5aefdad2faea-384.jpg","width":384},{"src":"assets/menu-thumbs/fresh-apelsin-5aefdad2faea-576.jpg","width":576}],
     imageAlt: "Апельсиновый",
   },
   "fresh-jabloko-apelsin": {
@@ -704,6 +773,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "350 ₽",
     allergens: [],
     image: "assets/menu/drink-fresh-jabloko-apelsin.png",
+    thumbnails: [{"src":"assets/menu-thumbs/fresh-jabloko-apelsin-397d488b93be-384.jpg","width":384},{"src":"assets/menu-thumbs/fresh-jabloko-apelsin-397d488b93be-576.jpg","width":576}],
     imageAlt: "Яблочно-апельсиновый",
   },
   "fresh-morkov-jabloko": {
@@ -714,6 +784,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "350 ₽",
     allergens: [],
     image: "assets/menu/drink-fresh-morkov-jabloko.png",
+    thumbnails: [{"src":"assets/menu-thumbs/fresh-morkov-jabloko-ab3f19f92613-384.jpg","width":384},{"src":"assets/menu-thumbs/fresh-morkov-jabloko-ab3f19f92613-576.jpg","width":576}],
     imageAlt: "Морковно-яблочный",
   },
   "fresh-granat-apelsin": {
@@ -724,6 +795,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "450 ₽",
     allergens: [],
     image: "assets/menu/menu-fresh-granat-apelsin.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/fresh-granat-apelsin-bdb2a74ce78e-384.jpg","width":384},{"src":"assets/menu-thumbs/fresh-granat-apelsin-bdb2a74ce78e-576.jpg","width":576}],
     imageAlt: "Гранат-апельсин",
   },
   "fresh-ananas": {
@@ -734,6 +806,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "490 ₽",
     allergens: [],
     image: "assets/menu/menu-fresh-ananas.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/fresh-ananas-e7f03fe891ca-384.jpg","width":384},{"src":"assets/menu-thumbs/fresh-ananas-e7f03fe891ca-576.jpg","width":576}],
     imageAlt: "Ананасовый",
   },
   "ajs-kofe-urbech": {
@@ -744,6 +817,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "350 ₽",
     allergens: [],
     image: "assets/menu/drink-ajs-kofe-urbech.png",
+    thumbnails: [{"src":"assets/menu-thumbs/ajs-kofe-urbech-d8c12fcc8119-384.jpg","width":384},{"src":"assets/menu-thumbs/ajs-kofe-urbech-d8c12fcc8119-576.jpg","width":576}],
     imageAlt: "Айс-кофе с урбечом",
   },
   "frappe": {
@@ -754,6 +828,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "290 ₽",
     allergens: [],
     image: "assets/menu/menu-frappe.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/frappe-33fd1e22c2da-384.jpg","width":384},{"src":"assets/menu-thumbs/frappe-33fd1e22c2da-576.jpg","width":576}],
     imageAlt: "Фраппе",
   },
   "bumble": {
@@ -764,6 +839,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "370 ₽",
     allergens: [],
     image: "assets/menu/menu-bumble.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/bumble-b18769ae7389-384.jpg","width":384},{"src":"assets/menu-thumbs/bumble-b18769ae7389-576.jpg","width":576}],
     imageAlt: "Бамбл",
   },
   "bumble-granat": {
@@ -774,6 +850,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "320 ₽",
     allergens: [],
     image: "assets/menu/menu-bumble-granat.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/bumble-granat-13a95c3661ef-384.jpg","width":384},{"src":"assets/menu-thumbs/bumble-granat-13a95c3661ef-576.jpg","width":576}],
     imageAlt: "Гранатовый бамбл",
   },
   "bumble-shot": {
@@ -784,6 +861,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "250 ₽",
     allergens: [],
     image: "assets/menu/menu-bumble-shot.png",
+    thumbnails: [{"src":"assets/menu-thumbs/bumble-shot-5fea02efc775-384.jpg","width":384},{"src":"assets/menu-thumbs/bumble-shot-5fea02efc775-576.jpg","width":576}],
     imageAlt: "Бамбл шот",
   },
   "vitamin-shot": {
@@ -794,6 +872,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "390 ₽",
     allergens: [],
     image: "assets/menu/menu-vitamin-shot.png",
+    thumbnails: [{"src":"assets/menu-thumbs/vitamin-shot-5f59999eafaa-384.jpg","width":384},{"src":"assets/menu-thumbs/vitamin-shot-5f59999eafaa-576.jpg","width":576}],
     imageAlt: "Витаминный шот",
   },
   "klassicheskij-tonik": {
@@ -804,6 +883,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "250 ₽",
     allergens: [],
     image: "assets/menu/menu-klassicheskij-tonik.png",
+    thumbnails: [{"src":"assets/menu-thumbs/klassicheskij-tonik-1859053fbbfa-384.jpg","width":384},{"src":"assets/menu-thumbs/klassicheskij-tonik-1859053fbbfa-576.jpg","width":576}],
     imageAlt: "Классический тоник",
   },
   "redbull-tonik": {
@@ -814,6 +894,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "290 ₽",
     allergens: [],
     image: "assets/menu/menu-redbull-tonik.png",
+    thumbnails: [{"src":"assets/menu-thumbs/redbull-tonik-11c8e356f62d-384.jpg","width":384},{"src":"assets/menu-thumbs/redbull-tonik-11c8e356f62d-576.jpg","width":576}],
     imageAlt: "Редбул тоник",
   },
   "adrenalin-tonik": {
@@ -824,6 +905,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "290 ₽",
     allergens: [],
     image: "assets/menu/menu-adrenalin-tonik.png",
+    thumbnails: [{"src":"assets/menu-thumbs/adrenalin-tonik-11c8e356f62d-384.jpg","width":384},{"src":"assets/menu-thumbs/adrenalin-tonik-11c8e356f62d-576.jpg","width":576}],
     imageAlt: "Адреналин тоник",
   },
   "bumble-granat-apelsin": {
@@ -834,6 +916,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "350 ₽",
     allergens: [],
     image: "assets/menu/menu-bumble-granat-apelsin.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/bumble-granat-apelsin-f0a1c7076657-384.jpg","width":384},{"src":"assets/menu-thumbs/bumble-granat-apelsin-f0a1c7076657-576.jpg","width":576}],
     imageAlt: "Бамбл гранат-апельсин",
   },
   "tonik-granat-cold-brew": {
@@ -844,6 +927,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "300 ₽",
     allergens: [],
     image: "assets/menu/menu-tonik-granat-cold-brew.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/tonik-granat-cold-brew-2203189db05d-384.jpg","width":384},{"src":"assets/menu-thumbs/tonik-granat-cold-brew-2203189db05d-576.jpg","width":576}],
     imageAlt: "Гранатовый тоник",
   },
   "tonik-smorodina-cold-brew": {
@@ -854,6 +938,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "300 ₽",
     allergens: [],
     image: "assets/menu/menu-tonik-smorodina-cold-brew.png",
+    thumbnails: [{"src":"assets/menu-thumbs/tonik-smorodina-cold-brew-657d3fbe0955-384.jpg","width":384},{"src":"assets/menu-thumbs/tonik-smorodina-cold-brew-657d3fbe0955-576.jpg","width":576}],
     imageAlt: "Тоник смородина",
   },
   "tonik-malina-cold-brew": {
@@ -864,6 +949,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "300 ₽",
     allergens: [],
     image: "assets/menu/menu-tonik-malina-cold-brew.png",
+    thumbnails: [{"src":"assets/menu-thumbs/tonik-malina-cold-brew-9b66f67f1fe0-384.jpg","width":384},{"src":"assets/menu-thumbs/tonik-malina-cold-brew-9b66f67f1fe0-576.jpg","width":576}],
     imageAlt: "Тоник малина",
   },
   "chaj-oblepiha": {
@@ -874,6 +960,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "450 ₽",
     allergens: [],
     image: "assets/menu/menu-chaj-oblepiha.png",
+    thumbnails: [{"src":"assets/menu-thumbs/chaj-oblepiha-68450627113f-384.jpg","width":384},{"src":"assets/menu-thumbs/chaj-oblepiha-68450627113f-576.jpg","width":576}],
     imageAlt: "Облепиховый чай",
   },
   "chaj-imbirno-malina": {
@@ -884,6 +971,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "450 ₽",
     allergens: [],
     image: "assets/menu/menu-chaj-imbirno-malina.png",
+    thumbnails: [{"src":"assets/menu-thumbs/chaj-imbirno-malina-11840e6a7be6-384.jpg","width":384},{"src":"assets/menu-thumbs/chaj-imbirno-malina-11840e6a7be6-576.jpg","width":576}],
     imageAlt: "Имбирно-малиновый",
   },
   "chaj-jagodnyj-avtorskyj": {
@@ -894,6 +982,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "450 ₽",
     allergens: [],
     image: "assets/menu/menu-chaj-jagodnyj-avtorskyj.png",
+    thumbnails: [{"src":"assets/menu-thumbs/chaj-jagodnyj-avtorskyj-36bc58210214-384.jpg","width":384},{"src":"assets/menu-thumbs/chaj-jagodnyj-avtorskyj-36bc58210214-576.jpg","width":576}],
     imageAlt: "Ягодный чай",
   },
   "chaj-chernyj": {
@@ -904,6 +993,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "220 / 290 ₽",
     allergens: [],
     image: "assets/menu/menu-chaj-chernyj.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/chaj-chernyj-47451328b1b0-384.jpg","width":384},{"src":"assets/menu-thumbs/chaj-chernyj-47451328b1b0-576.jpg","width":576}],
     imageAlt: "Чёрный чай",
   },
   "chaj-zelenyj": {
@@ -914,6 +1004,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "220 / 290 ₽",
     allergens: [],
     image: "assets/menu/menu-chaj-zelenyj.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/chaj-zelenyj-cfee67633bc2-384.jpg","width":384},{"src":"assets/menu-thumbs/chaj-zelenyj-cfee67633bc2-576.jpg","width":576}],
     imageAlt: "Зелёный чай",
   },
   "chaj-grezy-sultana": {
@@ -924,6 +1015,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "220 / 290 ₽",
     allergens: [],
     image: "assets/menu/menu-chaj-grezy-sultana.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/chaj-grezy-sultana-2e70037b27ec-384.jpg","width":384},{"src":"assets/menu-thumbs/chaj-grezy-sultana-2e70037b27ec-576.jpg","width":576}],
     imageAlt: "Грёзы султана",
   },
   "chaj-1001-noch": {
@@ -934,6 +1026,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "220 / 290 ₽",
     allergens: [],
     image: "assets/menu/menu-chaj-1001-noch.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/chaj-1001-noch-d20a6a55bff1-384.jpg","width":384},{"src":"assets/menu-thumbs/chaj-1001-noch-d20a6a55bff1-576.jpg","width":576}],
     imageAlt: "1001 ночь",
   },
   "chaj-ulybka-gejshi": {
@@ -944,6 +1037,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "220 / 290 ₽",
     allergens: [],
     image: "assets/menu/menu-chaj-ulybka-gejshi.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/chaj-ulybka-gejshi-0df49997c4ac-384.jpg","width":384},{"src":"assets/menu-thumbs/chaj-ulybka-gejshi-0df49997c4ac-576.jpg","width":576}],
     imageAlt: "Улыбка гейши",
   },
   "chaj-lev": {
@@ -954,6 +1048,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "220 / 290 ₽",
     allergens: [],
     image: "assets/menu/menu-chaj-lev.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/chaj-lev-fbecf4942073-384.jpg","width":384},{"src":"assets/menu-thumbs/chaj-lev-fbecf4942073-576.jpg","width":576}],
     imageAlt: "Лев",
   },
   "chaj-graf-orlov": {
@@ -964,6 +1059,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "220 / 290 ₽",
     allergens: [],
     image: "assets/menu/menu-chaj-graf-orlov.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/chaj-graf-orlov-62739e52f991-384.jpg","width":384},{"src":"assets/menu-thumbs/chaj-graf-orlov-62739e52f991-576.jpg","width":576}],
     imageAlt: "Граф Орлов",
   },
   "chaj-molochnyj-ulun": {
@@ -974,6 +1070,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "220 / 290 ₽",
     allergens: [],
     image: "assets/menu/menu-chaj-molochnyj-ulun.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/chaj-molochnyj-ulun-e6111cc1535b-384.jpg","width":384},{"src":"assets/menu-thumbs/chaj-molochnyj-ulun-e6111cc1535b-576.jpg","width":576}],
     imageAlt: "Молочный улун",
   },
   "chaj-mulen-ruzh": {
@@ -984,6 +1081,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "220 / 290 ₽",
     allergens: [],
     image: "assets/menu/menu-chaj-mulen-ruzh.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/chaj-mulen-ruzh-a0f824d492e6-384.jpg","width":384},{"src":"assets/menu-thumbs/chaj-mulen-ruzh-a0f824d492e6-576.jpg","width":576}],
     imageAlt: "Мулен Руж",
   },
   "glintvejn": {
@@ -994,6 +1092,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "420 ₽",
     allergens: [],
     image: "assets/menu/menu-glintvejn.png",
+    thumbnails: [{"src":"assets/menu-thumbs/glintvejn-907c98964528-384.jpg","width":384},{"src":"assets/menu-thumbs/glintvejn-907c98964528-576.jpg","width":576}],
     imageAlt: "Глинтвейн",
   },
   "glintvejn-stakan": {
@@ -1004,6 +1103,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "190 ₽",
     allergens: [],
     image: "assets/menu/menu-glintvejn-stakan.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/glintvejn-stakan-0d0005e7cacf-384.jpg","width":384},{"src":"assets/menu-thumbs/glintvejn-stakan-0d0005e7cacf-576.jpg","width":576}],
     imageAlt: "Глинтвейн в стакане",
   },
   "limonad-klubnichnyj": {
@@ -1014,6 +1114,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "280 ₽",
     allergens: [],
     image: "assets/menu/menu-limonad-klubnichnyj.png",
+    thumbnails: [{"src":"assets/menu-thumbs/limonad-klubnichnyj-de439914f2b3-384.jpg","width":384},{"src":"assets/menu-thumbs/limonad-klubnichnyj-de439914f2b3-576.jpg","width":576}],
     imageAlt: "Клубничный",
   },
   "limonad-klassicheskij": {
@@ -1024,6 +1125,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "280 ₽",
     allergens: [],
     image: "assets/menu/menu-limonad-klassicheskij.png",
+    thumbnails: [{"src":"assets/menu-thumbs/limonad-klassicheskij-6f58ea1eafc5-384.jpg","width":384},{"src":"assets/menu-thumbs/limonad-klassicheskij-6f58ea1eafc5-576.jpg","width":576}],
     imageAlt: "Классический",
   },
   "limonad-golubaja-laguna": {
@@ -1034,6 +1136,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "280 ₽",
     allergens: [],
     image: "assets/menu/menu-limonad-golubaja-laguna.png",
+    thumbnails: [{"src":"assets/menu-thumbs/limonad-golubaja-laguna-81591acaf345-384.jpg","width":384},{"src":"assets/menu-thumbs/limonad-golubaja-laguna-81591acaf345-576.jpg","width":576}],
     imageAlt: "Голубая лагуна",
   },
   "limonad-mango-marakuja": {
@@ -1044,6 +1147,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "280 ₽",
     allergens: [],
     image: "assets/menu/menu-limonad-mango-marakuja.png",
+    thumbnails: [{"src":"assets/menu-thumbs/limonad-mango-marakuja-f48f8e4cc6e6-384.jpg","width":384},{"src":"assets/menu-thumbs/limonad-mango-marakuja-f48f8e4cc6e6-576.jpg","width":576}],
     imageAlt: "Манго-маракуйя",
   },
   "limonad-jagodnyj": {
@@ -1054,6 +1158,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "280 ₽",
     allergens: [],
     image: "assets/menu/menu-limonad-jagodnyj.png",
+    thumbnails: [{"src":"assets/menu-thumbs/limonad-jagodnyj-8b61206d90f3-384.jpg","width":384},{"src":"assets/menu-thumbs/limonad-jagodnyj-8b61206d90f3-576.jpg","width":576}],
     imageAlt: "Ягодный",
   },
   "limonad-klubnika-apelsin": {
@@ -1064,6 +1169,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "280 ₽",
     allergens: [],
     image: "assets/menu/menu-limonad-klubnika-apelsin.png",
+    thumbnails: [{"src":"assets/menu-thumbs/limonad-klubnika-apelsin-b4891f633ece-384.jpg","width":384},{"src":"assets/menu-thumbs/limonad-klubnika-apelsin-b4891f633ece-576.jpg","width":576}],
     imageAlt: "Клубника-Апельсин",
   },
   "limonad-granatovyj": {
@@ -1074,6 +1180,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "280 ₽",
     allergens: [],
     image: "assets/menu/menu-limonad-granatovyj.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/limonad-granatovyj-2ae9a41f1e7d-384.jpg","width":384},{"src":"assets/menu-thumbs/limonad-granatovyj-2ae9a41f1e7d-576.jpg","width":576}],
     imageAlt: "Гранатовый лимонад",
   },
   "limonad-cvetochnaja-grusha": {
@@ -1084,6 +1191,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "280 ₽",
     allergens: [],
     image: "assets/menu/menu-limonad-cvetochnaja-grusha.png",
+    thumbnails: [{"src":"assets/menu-thumbs/limonad-cvetochnaja-grusha-ef9b991bac08-384.jpg","width":384},{"src":"assets/menu-thumbs/limonad-cvetochnaja-grusha-ef9b991bac08-576.jpg","width":576}],
     imageAlt: "Цветочная груша",
   },
   "limonad-dynja-malina": {
@@ -1094,6 +1202,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "280 ₽",
     allergens: [],
     image: "assets/menu/menu-limonad-dynja-malina.png",
+    thumbnails: [{"src":"assets/menu-thumbs/limonad-dynja-malina-01d569cf4579-384.jpg","width":384},{"src":"assets/menu-thumbs/limonad-dynja-malina-01d569cf4579-576.jpg","width":576}],
     imageAlt: "Дыня-малина",
   },
   "limonad-schavelevyj": {
@@ -1104,6 +1213,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "290 ₽",
     allergens: [],
     image: "assets/menu/menu-limonad-schavelevyj.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/limonad-schavelevyj-28263f1ee0c8-384.jpg","width":384},{"src":"assets/menu-thumbs/limonad-schavelevyj-28263f1ee0c8-576.jpg","width":576}],
     imageAlt: "Щавелевый лимонад",
   },
   "limonad-barbaris": {
@@ -1114,6 +1224,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "290 ₽",
     allergens: [],
     image: "assets/menu/menu-limonad-barbaris.jpg",
+    thumbnails: [{"src":"assets/menu-thumbs/limonad-barbaris-ae0ca663413a-384.jpg","width":384},{"src":"assets/menu-thumbs/limonad-barbaris-ae0ca663413a-576.jpg","width":576}],
     imageAlt: "Барбарисовый лимонад",
   },
   "smuzi-pelikan": {
@@ -1124,6 +1235,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "300 ₽",
     allergens: [],
     image: "assets/menu/menu-smuzi-pelikan.png",
+    thumbnails: [{"src":"assets/menu-thumbs/smuzi-pelikan-b693cffa9464-384.jpg","width":384},{"src":"assets/menu-thumbs/smuzi-pelikan-b693cffa9464-576.jpg","width":576}],
     imageAlt: "Пеликан",
   },
   "smuzi-vitaminnyj": {
@@ -1134,6 +1246,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "300 ₽",
     allergens: [],
     image: "assets/menu/menu-smuzi-vitaminnyj.png",
+    thumbnails: [{"src":"assets/menu-thumbs/smuzi-vitaminnyj-4b1fdab67b36-384.jpg","width":384},{"src":"assets/menu-thumbs/smuzi-vitaminnyj-4b1fdab67b36-576.jpg","width":576}],
     imageAlt: "Витаминный",
   },
   "smuzi-sunrajz": {
@@ -1144,6 +1257,7 @@ window.__MONAMI_DISH_DATA__ = {
     price: "300 ₽",
     allergens: [],
     image: "assets/menu/menu-smuzi-sunrajz.png",
+    thumbnails: [{"src":"assets/menu-thumbs/smuzi-sunrajz-020bc128257c-384.jpg","width":384},{"src":"assets/menu-thumbs/smuzi-sunrajz-020bc128257c-576.jpg","width":576}],
     imageAlt: "Сайнрайз",
   }
 };

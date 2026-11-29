@@ -1,5 +1,7 @@
 import fs from "fs";
 import path from "path";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -1096,8 +1098,39 @@ const rows = [
   ["smuzi-sunrajz", "Смузи", "Сайнрайз", "Смузи «Сайнрайз».", "400 мл", "300 ₽", "smoothie"],
 ];
 
+// Pass --thumbnails on macOS to generate the Web menu's image variants with sips.
+const generateThumbnails = process.argv.includes("--thumbnails");
+const thumbnailDirectory = "assets/menu-thumbs";
+const thumbnailWidths = [384, 576];
+
+if (generateThumbnails) {
+  fs.mkdirSync(path.join(root, thumbnailDirectory), { recursive: true });
+}
+
+function menuThumbnails(slug, image) {
+  if (!image) return [];
+  const original = path.join(root, image);
+  if (!fs.existsSync(original)) return [];
+  const fingerprint = createHash("sha256").update(fs.readFileSync(original)).digest("hex").slice(0, 12);
+  const thumbnails = [];
+
+  for (const width of thumbnailWidths) {
+    const src = `${thumbnailDirectory}/${slug}-${fingerprint}-${width}.jpg`;
+    const output = path.join(root, src);
+    if (generateThumbnails && !fs.existsSync(output)) {
+      execFileSync("sips", [
+        "--resampleWidth", String(width), "--setProperty", "format", "jpeg",
+        "--setProperty", "formatOptions", "75", original, "--out", output,
+      ], { stdio: ["ignore", "ignore", "pipe"] });
+    }
+    if (fs.existsSync(output)) thumbnails.push({ src, width });
+  }
+  return thumbnails;
+}
+
 const lines = rows.map(([slug, category, title, desc, weight, price, , branches]) => {
   const image = PHOTO_OVERRIDES[slug] || "";
+  const thumbnails = menuThumbnails(slug, image);
   return `  ${JSON.stringify(slug)}: {
     category: ${JSON.stringify(category)},
     title: ${JSON.stringify(title)},
@@ -1106,7 +1139,7 @@ const lines = rows.map(([slug, category, title, desc, weight, price, , branches]
     price: ${JSON.stringify(price)},
     allergens: [],
 ${branches ? `    branches: ${JSON.stringify(branches)},\n` : ""}    image: ${JSON.stringify(image)},
-    imageAlt: ${JSON.stringify(title)},
+${thumbnails.length ? `    thumbnails: ${JSON.stringify(thumbnails)},\n` : ""}    imageAlt: ${JSON.stringify(title)},
   }`;
 });
 
