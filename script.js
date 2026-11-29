@@ -1,15 +1,3 @@
-const menuButton = document.querySelector(".menu-btn");
-const nav = document.querySelector(".primary-nav");
-const topbar = document.querySelector(".topbar");
-const themeOptions = document.querySelectorAll(".theme-option");
-const dishPageRoot = document.querySelector("[data-dish-page]");
-const branchSwitchButtons = document.querySelectorAll("[data-branch-select]");
-const branchModal = document.querySelector("[data-branch-modal]");
-const branchModalButtons = document.querySelectorAll("[data-branch-modal-select]");
-const branchOpenModalButtons = document.querySelectorAll("[data-branch-open-modal]");
-
-const BRANCH_STORAGE_KEY = "monami-branch";
-const BRANCH_PARAM_KEY = "branch";
 const branchData = {
   znamenskoe: {
     displayName: "Знаменское",
@@ -41,417 +29,310 @@ const branchData = {
       "&z=16&output=embed",
   },
 };
-const branchKeys = Object.keys(branchData);
-/** Позиции меню подгружаются из menu-data.js (см. scripts/generate-menu-data.mjs). */
-const dishData = window.__MONAMI_DISH_DATA__ || {};
 
-const readBranchFromQuery = () => {
+const Monami = (() => {
+  const branchKey = "monami-branch";
+  const data = window.__MONAMI_DISH_DATA__ || {};
+  const branchPickers = document.querySelectorAll("[data-branch-picker]");
+  const themeButton = document.querySelector("[data-theme-toggle]");
   const params = new URLSearchParams(window.location.search);
-  const branchFromQuery = params.get(BRANCH_PARAM_KEY);
-  if (!branchFromQuery || !branchData[branchFromQuery]) {
-    return null;
-  }
-  return branchFromQuery;
-};
+  const validBranch = (key) => Object.hasOwn(branchData, key);
 
-const readBranchFromStorage = () => {
-  const storedBranch = localStorage.getItem(BRANCH_STORAGE_KEY);
-  if (!storedBranch || !branchData[storedBranch]) {
-    return null;
-  }
-  return storedBranch;
-};
-
-const setBranchToUrl = (branchKey) => {
-  const url = new URL(window.location.href);
-  url.searchParams.set(BRANCH_PARAM_KEY, branchKey);
-  window.history.replaceState({}, "", url.toString());
-};
-
-const updateInternalLinksWithBranch = (branchKey) => {
-  const anchors = document.querySelectorAll("a[href]");
-  anchors.forEach((anchor) => {
-    const href = anchor.getAttribute("href");
-    if (!href || href.startsWith("#") || href.startsWith("tel:") || href.startsWith("mailto:")) {
-      return;
-    }
-    if (href.startsWith("http://") || href.startsWith("https://") || href.startsWith("//")) {
-      return;
-    }
-    if (!href.includes(".html")) {
-      return;
-    }
-
-    const url = new URL(href, window.location.href);
-    if (!url.pathname.endsWith(".html")) {
-      return;
-    }
-
-    url.searchParams.set(BRANCH_PARAM_KEY, branchKey);
-    if (href.startsWith("/")) {
-      anchor.setAttribute("href", `${url.pathname}${url.search}${url.hash}`);
-      return;
-    }
-
-    const fileName = url.pathname.split("/").pop() || "index.html";
-    anchor.setAttribute("href", `${fileName}${url.search}${url.hash}`);
-  });
-};
-
-const renderBranchData = (branchKey) => {
-  const currentBranch = branchData[branchKey] || branchData.znamenskoe;
-  const phoneTextNodes = document.querySelectorAll("[data-branch-phone-text]");
-  const phoneLinks = document.querySelectorAll("[data-branch-phone-link]");
-  const instagramLinks = document.querySelectorAll("[data-branch-instagram-link]");
-  const instagramHandles = document.querySelectorAll("[data-branch-instagram-handle]");
-  const whatsappLinks = document.querySelectorAll("[data-branch-whatsapp-link]");
-  const addressNodes = document.querySelectorAll("[data-branch-address-text]");
-  const mapLinks = document.querySelectorAll("[data-branch-map-link]");
-  const mapEmbedNodes = document.querySelectorAll("[data-branch-map-embed]");
-  const branchNameNodes = document.querySelectorAll("[data-branch-name]");
-  const hoursTextNodes = document.querySelectorAll("[data-branch-hours-text]");
-
-  phoneTextNodes.forEach((node) => {
-    node.textContent = currentBranch.phoneText;
-  });
-
-  phoneLinks.forEach((link) => {
-    link.setAttribute("href", currentBranch.phoneHref);
-  });
-
-  instagramLinks.forEach((link) => {
-    link.setAttribute("href", currentBranch.instagramUrl);
-  });
-
-  instagramHandles.forEach((node) => {
-    node.textContent = currentBranch.instagramHandle;
-  });
-
-  whatsappLinks.forEach((link) => {
-    link.setAttribute("href", currentBranch.whatsappHref);
-  });
-
-  addressNodes.forEach((node) => {
-    node.textContent = currentBranch.address;
-  });
-
-  mapLinks.forEach((link) => {
-    link.setAttribute("href", currentBranch.mapsUrl);
-  });
-
-  mapEmbedNodes.forEach((node) => {
-    node.setAttribute("src", currentBranch.mapsEmbed);
-  });
-
-  branchNameNodes.forEach((node) => {
-    node.textContent = currentBranch.displayName;
-  });
-
-  hoursTextNodes.forEach((node) => {
-    node.textContent = currentBranch.hoursText;
-  });
-};
-
-const setActiveBranchUI = (branchKey) => {
-  branchSwitchButtons.forEach((button) => {
-    const isActive = button.dataset.branchSelect === branchKey;
-    button.classList.toggle("is-active", isActive);
-    button.setAttribute("aria-pressed", String(isActive));
-  });
-};
-
-const setBranch = (branchKey, options = {}) => {
-  if (!branchData[branchKey]) {
-    return;
-  }
-  const currentBranch = branchData[branchKey];
-  const { updateUrl = true } = options;
-
-  localStorage.setItem(BRANCH_STORAGE_KEY, branchKey);
-  document.documentElement.setAttribute("data-branch", branchKey);
-  renderBranchData(branchKey);
-  setActiveBranchUI(branchKey);
-  branchOpenModalButtons.forEach((button) => {
-    button.textContent = currentBranch.displayName;
-    button.setAttribute("aria-label", `Сменить филиал: ${currentBranch.displayName}`);
-  });
-
-  if (updateUrl) {
-    setBranchToUrl(branchKey);
-  }
-
-  window.dispatchEvent(new CustomEvent("monami:branch-changed", { detail: { branchKey } }));
-  updateInternalLinksWithBranch(branchKey);
-  renderDishPage();
-
-  if (branchModal) {
-    branchModal.hidden = true;
-  }
-};
-
-const applyTheme = (theme) => {
-  const normalizedTheme = theme === "dark" ? "dark" : "light";
-  document.documentElement.setAttribute("data-theme", normalizedTheme);
-  localStorage.setItem("monami-theme", normalizedTheme);
-
-  themeOptions.forEach((option) => {
-    const isActive = option.dataset.themeValue === normalizedTheme;
-    option.classList.toggle("active", isActive);
-    option.setAttribute("aria-pressed", String(isActive));
-  });
-};
-
-const renderDishPage = () => {
-  if (!dishPageRoot) {
-    return;
-  }
-  const params = new URLSearchParams(window.location.search);
-  const dishKey = params.get("item");
-  const fallbackDishKey = "anglijskij-zavtrak";
-
-  const resolveDish = () => {
-    if (!dishKey) {
-      return dishData[fallbackDishKey] || null;
-    }
-    const d = dishData[dishKey];
-    if (!d) {
+  const readPreference = (key) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
       return null;
     }
-    return d;
   };
 
-  const selectedDishCandidate = resolveDish();
-  const currentBranch = document.documentElement.getAttribute("data-branch") || readBranchFromQuery() || readBranchFromStorage();
-  const selectedDish =
-    selectedDishCandidate &&
-    (!selectedDishCandidate.branches || selectedDishCandidate.branches.includes(currentBranch))
-      ? selectedDishCandidate
-      : null;
-
-  const titleNode = document.querySelector("[data-dish-title]");
-  const categoryNode = document.querySelector("[data-dish-category]");
-  const descNode = document.querySelector("[data-dish-desc]");
-  const weightNode = document.querySelector("[data-dish-weight]");
-  const priceNode = document.querySelector("[data-dish-price]");
-  const imageNode = document.querySelector("[data-dish-image]");
-  const allergenListNode = document.querySelector("[data-dish-allergens]");
-  const photo = imageNode?.closest("figure");
-  if (photo) photo.hidden = !selectedDish?.image;
-
-  if (!selectedDish) {
-    if (titleNode) titleNode.textContent = "Позиция недоступна";
-    if (categoryNode) categoryNode.textContent = "";
-    if (descNode) {
-      descNode.hidden = false;
-      descNode.textContent = dishKey
-        ? "Эта позиция не показывается на сайте или ссылка устарела. Откройте актуальное меню."
-        : "Обновите страницу или откройте меню ещё раз.";
+  const savePreference = (key, value) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Browsing remains available when local storage is unavailable.
     }
-    if (weightNode) weightNode.textContent = "";
-    if (priceNode) priceNode.textContent = "";
-    if (imageNode) {
-      imageNode.removeAttribute("src");
-      imageNode.setAttribute("alt", "");
-    }
-    if (allergenListNode) allergenListNode.innerHTML = "";
-    document.title = "monami Cafe — позиция меню";
-    return;
-  }
+  };
 
-  if (titleNode) titleNode.textContent = selectedDish.title;
-  if (categoryNode) categoryNode.textContent = selectedDish.category;
-  if (descNode) {
-    descNode.textContent = selectedDish.desc;
-    descNode.hidden = !selectedDish.desc;
-  }
-  if (weightNode) weightNode.textContent = selectedDish.weight;
-  if (priceNode) priceNode.textContent = selectedDish.price;
-  if (imageNode) {
-    if (selectedDish.image) {
-      imageNode.setAttribute("src", selectedDish.image);
-    } else {
-      imageNode.removeAttribute("src");
-    }
-    imageNode.setAttribute("alt", selectedDish.image ? selectedDish.imageAlt : "");
-  }
+  const requestedBranch = params.get("branch");
+  const savedBranch = readPreference(branchKey);
+  let activeBranch = validBranch(requestedBranch) ? requestedBranch : savedBranch;
+  if (!validBranch(activeBranch)) activeBranch = "znamenskoe";
 
-  if (allergenListNode) {
-    allergenListNode.innerHTML = "";
-    (selectedDish.allergens || []).forEach((item) => {
-      const chip = document.createElement("span");
-      chip.textContent = item;
-      allergenListNode.append(chip);
+  const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[character]);
+
+  const visibleDishes = () => Object.entries(data).filter(
+    ([, dish]) => !dish.branches || dish.branches.includes(activeBranch)
+  );
+
+  const setText = (selector, text) => {
+    document.querySelectorAll(selector).forEach((node) => {
+      node.textContent = text;
     });
-  }
-
-  document.title = `monami Cafe - ${selectedDish.title}`;
-};
-
-const storedTheme = localStorage.getItem("monami-theme");
-if (storedTheme) {
-  applyTheme(storedTheme);
-} else {
-  applyTheme("light");
-}
-if (themeOptions.length > 0) {
-  themeOptions.forEach((option) => {
-    option.addEventListener("click", () => {
-      applyTheme(option.dataset.themeValue);
-    });
-  });
-}
-
-const branchFromQuery = readBranchFromQuery();
-const branchFromStorage = readBranchFromStorage();
-const initialBranch = branchFromQuery || branchFromStorage || branchKeys[0];
-setBranch(initialBranch, { updateUrl: Boolean(branchFromQuery) });
-
-if (!branchFromQuery && branchModal) {
-  branchModal.hidden = false;
-}
-
-branchSwitchButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const selectedBranch = button.dataset.branchSelect;
-    if (!selectedBranch) {
-      return;
-    }
-    setBranch(selectedBranch);
-  });
-});
-
-branchModalButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const selectedBranch = button.dataset.branchModalSelect;
-    if (!selectedBranch) {
-      return;
-    }
-    setBranch(selectedBranch);
-  });
-});
-
-branchOpenModalButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    if (branchModal) {
-      branchModal.hidden = false;
-    }
-  });
-});
-
-if (menuButton && nav) {
-  menuButton.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
-    });
-  });
-}
-
-if (topbar) {
-  window.addEventListener("scroll", () => {
-    topbar.classList.toggle("scrolled", window.scrollY > 14);
-  });
-}
-
-let menuQuickNavInitialized = false;
-const setupMenuQuickNav = () => {
-  if (menuQuickNavInitialized) {
-    return;
-  }
-  const categoryLinks = document.querySelectorAll("[data-menu-link]");
-  const categorySections = document.querySelectorAll("[data-menu-section]");
-  if (categoryLinks.length === 0 || categorySections.length === 0) {
-    return;
-  }
-  menuQuickNavInitialized = true;
-
-  const updateCategoryHighlight = () => {
-    let currentId = categorySections[0].id;
-    const offset = 160;
-
-    categorySections.forEach((section) => {
-      if (window.scrollY >= section.offsetTop - offset) {
-        currentId = section.id;
-      }
-    });
-
-    categoryLinks.forEach((link) => {
-      const isActive = link.getAttribute("href") === `#${currentId}`;
-      link.classList.toggle("is-active", isActive);
-      link.setAttribute("aria-current", isActive ? "true" : "false");
+  };
+  const setLink = (selector, href) => {
+    document.querySelectorAll(selector).forEach((node) => {
+      node.setAttribute("href", href);
     });
   };
 
-  categoryLinks.forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      const targetId = link.getAttribute("href");
-      if (!targetId) {
-        return;
-      }
+  function dishUrl(slug, context = {}) {
+    const links = new URLSearchParams({ item: slug, branch: activeBranch });
+    if (context.query) links.set("q", context.query);
+    if (context.category) links.set("section", context.category);
+    if (context.drink) links.set("drink", context.drink);
+    return `dish.html?${links}`;
+  }
 
-      const targetSection = document.querySelector(targetId);
-      if (!targetSection) {
-        return;
-      }
+  function dishCard(slug, dish, context = {}, brief = false) {
+    const image = dish.image ? `<div class="dish-photo">
+      <img src="${escape(dish.image)}" alt="" width="800" height="600" loading="lazy" decoding="async">
+    </div>` : "";
+    const description = dish.desc && !brief ? `<p class="dish-desc">${escape(dish.desc)}</p>` : "";
+    const volume = dish.weight && dish.weight !== "—"
+      ? `<span class="dish-volume">${escape(dish.weight)}</span>` : "";
+    const label = `${dish.title}, ${dish.price}`;
+    return `<a class="dish-card" href="${escape(dishUrl(slug, context))}" aria-label="${escape(label)}">
+      ${image}
+      <div class="dish-body">
+        <h3>${escape(dish.title)}</h3>
+        ${description}
+        <div class="dish-bottom"><span class="dish-price">${escape(dish.price)}</span>${volume}</div>
+      </div>
+    </a>`;
+  }
 
-      targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  function updatePageLinks() {
+    document.querySelectorAll("a[href]:not([data-fixed-branch])").forEach((link) => {
+      const href = link.getAttribute("href");
+      if (!/^(?:index|menu|dish|gallery|contacts|booking)\.html(?:[?#]|$)/.test(href)) return;
+      const url = new URL(href, window.location.href);
+      url.searchParams.set("branch", activeBranch);
+      link.setAttribute("href", `${url.pathname.split("/").at(-1)}${url.search}${url.hash}`);
     });
-  });
-
-  updateCategoryHighlight();
-  window.addEventListener("scroll", updateCategoryHighlight);
-};
-
-let scrollFadeObserver = null;
-const setupScrollAnimations = () => {
-  const animatedBlocks = document.querySelectorAll("[data-animate]");
-  if (animatedBlocks.length === 0) {
-    return;
-  }
-  if (!scrollFadeObserver) {
-    scrollFadeObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-            scrollFadeObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.2, rootMargin: "0px 0px -5% 0px" }
-    );
   }
 
-  animatedBlocks.forEach((item) => {
-    if (item.dataset.fadeObserved) {
+  function renderBranch() {
+    const branch = branchData[activeBranch];
+    document.documentElement.dataset.branch = activeBranch;
+    branchPickers.forEach((picker) => { picker.value = activeBranch; });
+    setText("[data-branch-name]", branch.displayName);
+    setText("[data-branch-address]", branch.address);
+    setText("[data-branch-hours]", branch.hoursText);
+    setText("[data-branch-phone-text]", branch.phoneText);
+    setLink("[data-branch-phone]", branch.phoneHref);
+    setLink("[data-branch-whatsapp]", branch.whatsappHref);
+    setLink("[data-branch-instagram]", branch.instagramUrl);
+    setLink("[data-branch-route]", branch.mapsUrl);
+  }
+
+  function renderFeatured() {
+    const root = document.querySelector("[data-featured]");
+    if (!root) return;
+    const dishes = new Map(visibleDishes());
+    root.innerHTML = ["kapuchino", "zavtrak-mani", "vafli-nutella-morozhenoe"]
+      .filter((slug) => dishes.has(slug))
+      .map((slug) => dishCard(slug, dishes.get(slug), {}, true)).join("");
+  }
+
+  function renderDish() {
+    const root = document.querySelector("[data-dish-page]");
+    if (!root) return;
+
+    const slug = params.get("item") || "anglijskij-zavtrak";
+    const current = Object.hasOwn(data, slug) ? data[slug] : null;
+    const allowed = current && (!current.branches || current.branches.includes(activeBranch));
+    const find = (selector) => root.querySelector(selector);
+    const content = find("[data-dish-content]");
+    const unavailable = find("[data-dish-unavailable]");
+    const related = find("[data-related-section]");
+    const switchLink = find("[data-available-branch]");
+    const backParams = new URLSearchParams({ branch: activeBranch });
+    if (params.get("q")) backParams.set("q", params.get("q"));
+    if (params.get("drink")) backParams.set("drink", params.get("drink"));
+    const section = params.get("section");
+    const hash = section && /^cat-[a-z-]+$/.test(section) ? `#${section}` : "";
+    const back = `menu.html?${backParams}${hash}`;
+    root.querySelectorAll("[data-back-to-menu]").forEach((link) => { link.href = back; });
+
+    content.hidden = !allowed;
+    unavailable.hidden = Boolean(allowed);
+    related.hidden = true;
+    switchLink.hidden = true;
+    if (!allowed) {
+      find("[data-unavailable-reason]").textContent = current
+        ? `Этой позиции нет в меню кофейни «${branchData[activeBranch].displayName}».`
+        : "Откройте меню, чтобы выбрать другую позицию.";
+      const availableBranch = current?.branches?.find(validBranch);
+      if (availableBranch) {
+        const alternate = new URLSearchParams(params);
+        alternate.set("item", slug);
+        alternate.set("branch", availableBranch);
+        switchLink.href = `dish.html?${alternate}`;
+        switchLink.textContent = `Открыть в меню «${branchData[availableBranch].displayName}»`;
+        switchLink.hidden = false;
+      }
+      document.title = "Позиция недоступна — monami";
       return;
     }
-    item.dataset.fadeObserved = "1";
-    scrollFadeObserver.observe(item);
-  });
-};
 
-setupMenuQuickNav();
-setupScrollAnimations();
-window.addEventListener("monami:menu-rendered", () => {
-  setupMenuQuickNav();
-  setupScrollAnimations();
-});
+    find("[data-dish-category]").textContent = current.category;
+    find("[data-dish-title]").textContent = current.title;
+    find("[data-dish-desc]").textContent = current.desc;
+    find("[data-dish-price]").textContent = current.price;
+    find("[data-dish-weight]").textContent = current.weight;
+    find("[data-dish-weight]").hidden = !current.weight || current.weight === "—";
+    const photo = find("[data-dish-photo]");
+    const image = find("[data-dish-image]");
+    photo.hidden = !current.image;
+    if (current.image) image.src = current.image;
+    else image.removeAttribute("src");
+    image.alt = current.imageAlt || current.title;
+    const allergens = current.allergens || [];
+    const allergenList = find("[data-dish-allergens]");
+    allergenList.innerHTML = allergens.map((item) => `<span>${escape(item)}</span>`).join("");
+    allergenList.hidden = allergens.length === 0;
+    document.title = `${current.title} — monami`;
 
-const bookingForm = document.querySelector(".booking-form-v2");
-if (bookingForm) {
-  bookingForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const button = bookingForm.querySelector(".submit-btn");
-    if (button) {
-      button.textContent = "Заявка отправлена";
-      button.setAttribute("disabled", "disabled");
+    const alternatives = visibleDishes().filter(([id, dish]) => id !== slug && dish.category === current.category).slice(0, 3);
+    find("[data-related]").innerHTML = alternatives.map(([id, dish]) => dishCard(id, dish, {}, true)).join("");
+    related.hidden = alternatives.length === 0;
+  }
+
+  function renderLocations() {
+    const root = document.querySelector("[data-location-grid]");
+    if (!root) return;
+    root.innerHTML = Object.entries(branchData).map(([id, branch]) => `
+      <article class="location-card" data-location-branch="${id}">
+        <p class="eyebrow"><span class="status-dot"></span> ${escape(branch.hoursText)}</p>
+        <h2>${escape(branch.displayName)}</h2>
+        <address>${escape(branch.address)}</address>
+        <a class="location-phone" href="${escape(branch.phoneHref)}">${escape(branch.phoneText)}</a>
+        <div class="actions">
+          <a class="button button-primary" href="${escape(branch.mapsUrl)}" target="_blank" rel="noopener noreferrer">Построить маршрут</a>
+          <a class="button button-outline" href="menu.html?branch=${id}" data-fixed-branch>Меню кофейни</a>
+        </div>
+        <div class="location-socials">
+          <a class="text-link" href="${escape(branch.whatsappHref)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="text-link" href="${escape(branch.instagramUrl)}" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+        <details class="map-disclosure" data-map-url="${escape(branch.mapsEmbed)}">
+          <summary>Карта</summary>
+          <iframe title="Карта, ${escape(branch.displayName)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </details>
+      </article>`).join("");
+    root.querySelectorAll("[data-map-url]").forEach((details) => {
+      details.addEventListener("toggle", () => {
+        const frame = details.querySelector("iframe");
+        if (details.open && !frame.hasAttribute("src")) {
+          frame.src = details.dataset.mapUrl;
+        }
+      });
+    });
+  }
+
+  function updateLocationSelection() {
+    document.querySelectorAll("[data-location-branch]").forEach((card) => {
+      card.classList.toggle("selected-location", card.dataset.locationBranch === activeBranch);
+    });
+  }
+
+  function setBranch(next, updateUrl = true) {
+    if (!validBranch(next)) return;
+    activeBranch = next;
+    savePreference(branchKey, next);
+    if (updateUrl) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("branch", next);
+      window.history.replaceState(null, "", url);
     }
+    renderBranch();
+    renderFeatured();
+    renderDish();
+    updateLocationSelection();
+    updatePageLinks();
+    window.dispatchEvent(new CustomEvent("monami:branch-changed"));
+  }
+
+  function applyTheme(theme) {
+    const dark = theme === "dark";
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    if (!themeButton) return;
+    themeButton.title = dark ? "Включить светлую тему" : "Включить тёмную тему";
+    themeButton.setAttribute("aria-pressed", String(dark));
+    themeButton.querySelector("[data-theme-icon]").textContent = dark ? "☀" : "☾";
+  }
+
+  function renderGallery() {
+    const gallery = document.querySelector("[data-gallery]");
+    if (!gallery) return;
+    const cafePhotos = {
+      znamenskoe: [
+        { image: "assets/gallery/zn-chaj.jpg", title: "Чай за столом", post: "reel/DZaFfStIaCZ/" },
+        { image: "assets/gallery/zn-tort.jpg", title: "Торт в десертной витрине", post: "reel/DgP02pDI9RX/" },
+        { image: "assets/gallery/zn-sloyki.jpg", title: "Слойки с клубникой и малиной", post: "p/DcBAaX-iM9Z/?img_index=2" },
+      ],
+      naur: [
+        { image: "assets/gallery/naur-terrasa.jpg", title: "Летняя терраса", post: "reel/Daaz-PIsBUk/" },
+        { image: "assets/gallery/naur-siskal.jpg", title: "Сискал т1о-берам на террасе", post: "p/DfrW0hTOmhR/" },
+        { image: "assets/gallery/naur-lepeshki.jpg", title: "Ч1епалг", post: "p/Db_URC9DK5q/" },
+      ],
+    };
+    const dialog = document.querySelector("[data-gallery-dialog]");
+    const image = dialog.querySelector("[data-gallery-image]");
+    const caption = dialog.querySelector("[data-gallery-caption]");
+    const photoLink = dialog.querySelector("[data-gallery-link]");
+    let index = 0;
+
+    function showPhoto(next) {
+      const photos = cafePhotos[activeBranch];
+      index = (next + photos.length) % photos.length;
+      const photo = photos[index];
+      image.src = photo.image;
+      image.alt = photo.title;
+      caption.textContent = photo.title;
+      photoLink.href = `${branchData[activeBranch].instagramUrl}${photo.post}`;
+    }
+
+    gallery.addEventListener("click", (event) => {
+      const tile = event.target.closest("[data-photo-index]");
+      if (!tile) return;
+      showPhoto(Number(tile.dataset.photoIndex));
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else window.location.assign(image.src);
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog || event.target.closest("[data-gallery-close]")) dialog.close();
+      const step = event.target.closest("[data-gallery-step]");
+      if (step) showPhoto(index + Number(step.dataset.galleryStep));
+    });
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        showPhoto(index + (event.key === "ArrowLeft" ? -1 : 1));
+      }
+    });
+
+    window.addEventListener("monami:branch-changed", () => {
+      if (dialog.open) dialog.close();
+      gallery.innerHTML = cafePhotos[activeBranch].map((photo, i) => `<button class="gallery-tile" type="button" data-photo-index="${i}" aria-label="Увеличить фото: ${escape(photo.title)}">
+          <img src="${escape(photo.image)}" alt="" width="800" height="600" loading="lazy" decoding="async">
+          <span>${escape(photo.title)}</span>
+        </button>`).join("");
+    });
+  }
+
+  applyTheme(readPreference("monami-theme") || "light");
+  themeButton?.addEventListener("click", () => {
+    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(theme);
+    savePreference("monami-theme", theme);
   });
-}
+  branchPickers.forEach((picker) => picker.addEventListener("change", () => setBranch(picker.value)));
+  renderLocations();
+  renderGallery();
+  setBranch(activeBranch, false);
+  return { escape, dishCard, visibleDishes };
+})();

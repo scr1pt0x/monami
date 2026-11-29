@@ -1,177 +1,198 @@
-/**
- * Строит разметку меню на menu.html из window.__MONAMI_DISH_DATA__.
- */
-(function () {
-  const DISH_IMG_BASE = "https://images.unsplash.com";
-  const MENU_SECTIONS = [
-    { id: "cat-breakfast", title: "Завтраки", note: "", categories: ["Завтраки"] },
-    { id: "cat-main", title: "Основные блюда", note: "", categories: ["Основные блюда"] },
-    { id: "cat-salads", title: "Салаты", note: "", categories: ["Салаты"] },
-    {
-      id: "cat-sandwiches",
-      title: "Сэндвичи и брускетта",
-      note: "",
-      categories: ["Сэндвичи и брускетта"],
-    },
-    { id: "cat-sweet", title: "Сладкая кухня", note: "", categories: ["Сладкая кухня"] },
-    { id: "cat-sides", title: "Гарниры", note: "", categories: ["Гарниры"] },
-    {
-      id: "cat-drinks",
-      title: "Напитки",
-      note: "Кофе, чай, лимонады и смузи",
-      subsections: [
-        { title: "Горячий кофе", categories: ["Горячий кофе"] },
-        { title: "Холодные молочные коктейли", categories: ["Холодные коктейли"] },
-        { title: "Фреши", categories: ["Фреши"] },
-        { title: "Холодный кофе, шоты и эспрессо-тоники", categories: ["Холодный кофе"] },
-        { title: "Тоники cold brew", categories: ["Тоники на основе cold brew"] },
-        { title: "Авторские чаи и глинтвейн", categories: ["Авторские чаи"] },
-        { title: "Лимонады", categories: ["Лимонады и мохито"] },
-        { title: "Смузи", categories: ["Смузи"] },
-      ],
-    },
+(() => {
+  const board = document.querySelector("#monami-menu-board");
+  if (!board) return;
+
+  const categories = [
+    { id: "cat-breakfast", label: "Завтраки", title: "Завтраки" },
+    { id: "cat-main", label: "Основные блюда", title: "Основные блюда" },
+    { id: "cat-salads", label: "Салаты", title: "Салаты" },
+    { id: "cat-sandwiches", label: "Сэндвичи", title: "Сэндвичи и брускетта" },
+    { id: "cat-sweet", label: "Десерты", title: "Сладкая кухня" },
+    { id: "cat-sides", label: "Гарниры", title: "Гарниры" },
+    { id: "cat-drinks", label: "Напитки", title: "Напитки" },
+  ];
+  const drinks = [
+    { id: "hot-coffee", label: "Горячий кофе", title: "Горячий кофе" },
+    { id: "shakes", label: "Коктейли", title: "Холодные коктейли" },
+    { id: "juice", label: "Фреши", title: "Фреши" },
+    { id: "cold-coffee", label: "Холодный кофе", title: "Холодный кофе" },
+    { id: "tonic", label: "Тоники", title: "Тоники на основе cold brew" },
+    { id: "tea", label: "Чай", title: "Авторские чаи" },
+    { id: "lemonade", label: "Лимонады", title: "Лимонады и мохито" },
+    { id: "smoothies", label: "Смузи", title: "Смузи" },
   ];
 
-  const esc = (s) =>
-    String(s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/"/g, "&quot;");
+  const categoriesByTitle = new Map(categories.map(({ id, title }) => [title, id]));
+  const drinksByTitle = new Map(drinks.map(({ id, title }) => [title, id]));
+  const allowed = (value, options) => options.some(({ id }) => id === value) ? value : "";
+  const categoryFromHash = () => allowed(location.hash.slice(1), categories);
+  const queryParams = () => new URLSearchParams(location.search);
+  const normalize = (text) => text.toLocaleLowerCase("ru").replace(/ё/g, "е").replace(/[^а-яa-z0-9]+/gi, " ").trim();
+  const status = document.querySelector("[data-menu-status]");
+  const filters = document.querySelector("[data-menu-filters]");
+  const drinkFilters = document.querySelector("[data-drink-filters]");
+  const search = document.querySelector("[data-menu-search]");
+  const input = search.querySelector("input");
+  const clear = search.querySelector("[data-search-clear]");
+  const toolbar = document.querySelector(".menu-tools");
+  const pluralRules = new Intl.PluralRules("ru");
+  let category = categoryFromHash();
+  let drink = allowed(queryParams().get("drink"), drinks);
+  let urlTimer;
+  input.value = (queryParams().get("q") || "").slice(0, 120);
 
-  const getCurrentBranch = () => {
-    const activeBranch = document.documentElement.getAttribute("data-branch");
-    const branchFromQuery = new URLSearchParams(window.location.search).get("branch");
-    return activeBranch || branchFromQuery || localStorage.getItem("monami-branch") || "znamenskoe";
-  };
+  function buildFilters(container, options, defaultLabel) {
+    container.innerHTML = [{ id: "", label: defaultLabel }, ...options].map(({ id, label }) =>
+      `<button class="filter-button" type="button" data-filter="${id}">${label}</button>`
+    ).join("");
+  }
 
-  const filterByBranch = (data, branch) =>
-    Object.fromEntries(
-      Object.entries(data).filter(([, dish]) => !dish.branches || dish.branches.includes(branch))
-    );
+  function highlightFilters(container, selected) {
+    container.querySelectorAll("[data-filter]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(selected === button.dataset.filter));
+    });
+  }
 
-  const thumbUrl = (src) => {
-    if (!src || !src.includes(DISH_IMG_BASE)) {
-      return src;
-    }
-    return src.replace("w=1200&h=900", "w=800&h=600");
-  };
+  function revealSelectedFilter(container) {
+    const selected = container.querySelector('[aria-pressed="true"]');
+    if (!selected || container.hidden) return;
+    const visible = container.getBoundingClientRect();
+    const chip = selected.getBoundingClientRect();
+    if (chip.left < visible.left + 4) container.scrollLeft += chip.left - visible.left - 4;
+    else if (chip.right > visible.right - 4) container.scrollLeft += chip.right - visible.right + 4;
+  }
 
-  const buildAllergens = (items) => {
-    if (!items.length) {
-      return "";
-    }
-    return `<div class="allergen-list">${items.map((t) => `<span>${esc(t)}</span>`).join("")}</div>`;
-  };
+  function setUrl() {
+    clearTimeout(urlTimer);
+    const url = new URL(location.href);
+    const query = input.value.trim();
+    if (query) url.searchParams.set("q", query);
+    else url.searchParams.delete("q");
+    if (category === "cat-drinks" && drink) url.searchParams.set("drink", drink);
+    else url.searchParams.delete("drink");
+    url.hash = category;
+    history.replaceState(null, "", url);
+  }
 
-  const buildCard = (slug, dish) => {
-    const label = `Открыть страницу: ${dish.title}`;
-    const allergens = dish.allergens && dish.allergens.length ? buildAllergens(dish.allergens) : "";
-    const photo = dish.image
-      ? `<div class="dish-photo">
-                  <img src="${esc(thumbUrl(dish.image))}" alt="${esc(dish.imageAlt || dish.title)}" width="800" height="600" loading="lazy" decoding="async" />
-                </div>`
-      : "";
-    const description = dish.desc ? `<p class="dish-desc">${esc(dish.desc)}</p>` : "";
-    const volume = dish.weight ? `<span>${esc(dish.weight)}</span>` : "";
-    const meta = volume || allergens ? `<div class="dish-meta">${volume}${allergens}</div>` : "";
-    return `<a class="dish-card" href="dish.html?item=${esc(slug)}" aria-label="${esc(label)}">
-                ${photo}
-                <div class="dish-body">
-                  <div class="dish-top">
-                    <h3>${esc(dish.title)}</h3>
-                    <p class="dish-price">${esc(dish.price)}</p>
-                  </div>
-                  ${description}
-                  ${meta}
-                </div>
-              </a>`;
-  };
+  function grid(items, context) {
+    return `<div class="dish-grid">${items.map(([slug, dish]) => Monami.dishCard(slug, dish, context)).join("")}</div>`;
+  }
 
-  const collectByCategories = (data, categories) => {
-    const out = [];
-    for (const [slug, dish] of Object.entries(data)) {
-      if (categories.includes(dish.category)) {
-        out.push([slug, dish]);
-      }
-    }
-    return out;
-  };
+  function render() {
+    const query = input.value.trim();
+    const words = normalize(query).split(" ").filter(Boolean);
+    const context = { query, category, drink: category === "cat-drinks" ? drink : "" };
+    const selectedDrink = category === "cat-drinks" && drink;
+    const available = Monami.visibleDishes();
 
-  const renderSectionCards = (data, categories) => {
-    const pairs = collectByCategories(data, categories);
-    if (!pairs.length) {
-      return "";
-    }
-    return `<div class="dish-grid">${pairs.map(([slug, dish]) => buildCard(slug, dish)).join("")}</div>`;
-  };
+    clear.hidden = !input.value;
+    highlightFilters(filters, category);
+    highlightFilters(drinkFilters, drink);
+    drinkFilters.hidden = category !== "cat-drinks";
 
-  const renderMenuBoard = (root, data) => {
-    if (!data || !Object.keys(data).length) {
-      root.innerHTML = "<p>Меню временно недоступно.</p>";
+    if (available.length === 0) {
+      status.textContent = "";
+      board.innerHTML = '<p class="loading-message">Меню не загрузилось. Обновите страницу.</p>';
       return;
     }
 
-    const html = MENU_SECTIONS.map((section) => {
-      if (section.subsections) {
-        const subHtml = section.subsections
-          .map((sub) => {
-            const grid = renderSectionCards(data, sub.categories);
-            if (!grid) {
-              return "";
-            }
-            return `<h3 class="menu-subcategory">${esc(sub.title)}</h3>${grid}`;
-          })
-          .join("");
-        if (!subHtml.trim()) {
-          return "";
-        }
-        const note = section.note ? `<p class="menu-category-note">${esc(section.note)}</p>` : "";
-        return `<section id="${esc(section.id)}" class="menu-category" data-menu-section>
-            <div class="menu-category-head">
-              <h2>${esc(section.title)}</h2>
-              ${note}
-            </div>
-            ${subHtml}
-          </section>`;
-      }
+    const items = available.filter(([, dish]) => {
+      const drinkId = drinksByTitle.get(dish.category);
+      const group = drinkId ? "cat-drinks" : categoriesByTitle.get(dish.category);
+      if (category && group !== category) return false;
+      if (selectedDrink && drinkId !== selectedDrink) return false;
+      if (!words.length) return true;
+      const text = normalize(`${dish.title} ${dish.category} ${dish.desc}`);
+      return words.every((word) => text.includes(word));
+    });
+    const endings = { one: "позиция", few: "позиции", many: "позиций", other: "позиций" };
+    status.textContent = items.length
+      ? `${items.length} ${endings[pluralRules.select(items.length)]}`
+      : "Ничего не найдено";
 
-      const grid = renderSectionCards(data, section.categories);
-      if (!grid) {
-        return "";
+    if (items.length === 0) {
+      board.innerHTML = `<div class="empty-state">
+        <p>Попробуйте другой запрос или выберите другую категорию.</p>
+        <button class="button button-outline" type="button" data-reset-menu>Сбросить фильтры</button>
+      </div>`;
+      return;
+    }
+
+    board.innerHTML = categories.map((group) => {
+      if (group.id === "cat-drinks") {
+        const sections = drinks.map((type) => {
+          const groupItems = items.filter(([, dish]) => dish.category === type.title);
+          return groupItems.length ? `<div class="menu-drink-section">
+            <h3 class="subcategory-title">${type.title}</h3>
+            ${grid(groupItems, context)}
+          </div>` : "";
+        }).join("");
+        return sections ? `<section class="menu-category" id="cat-drinks">
+          <h2>Напитки</h2>${sections}
+        </section>` : "";
       }
-      const note = section.note ? `<p class="menu-category-note">${esc(section.note)}</p>` : "";
-      return `<section id="${esc(section.id)}" class="menu-category" data-menu-section>
-          <div class="menu-category-head">
-            <h2>${esc(section.title)}</h2>
-            ${note}
-          </div>
-          ${grid}
-        </section>`;
+      const groupItems = items.filter(([, dish]) => dish.category === group.title);
+      return groupItems.length ? `<section class="menu-category" id="${group.id}">
+        <h2>${group.title}</h2>${grid(groupItems, context)}
+      </section>` : "";
     }).join("");
-
-    root.innerHTML = html;
-    window.dispatchEvent(new CustomEvent("monami:menu-rendered"));
-  };
-
-  function initMenuPage() {
-    const root = document.getElementById("monami-menu-board");
-    if (!root) {
-      return;
-    }
-    const data = window.__MONAMI_DISH_DATA__;
-    if (!data) {
-      root.innerHTML =
-        "<p class=\"menu-load-error\">Не удалось загрузить данные меню. Обновите страницу или проверьте подключение.</p>";
-      return;
-    }
-    renderMenuBoard(root, filterByBranch(data, getCurrentBranch()));
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initMenuPage);
-  } else {
-    initMenuPage();
+  function applyFilter() {
+    setUrl();
+    render();
+    revealSelectedFilter(filters);
+    revealSelectedFilter(drinkFilters);
+    const offset = board.getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom - 36;
+    if (offset < -36) window.scrollBy({ top: offset, behavior: "auto" });
   }
 
-  window.addEventListener("monami:branch-changed", initMenuPage);
+  buildFilters(filters, categories, "Всё меню");
+  buildFilters(drinkFilters, drinks, "Все напитки");
+
+  filters.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-filter]");
+    if (!button) return;
+    category = button.dataset.filter;
+    drink = "";
+    applyFilter();
+  });
+  drinkFilters.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-filter]");
+    if (!button) return;
+    drink = button.dataset.filter;
+    applyFilter();
+  });
+  search.addEventListener("submit", (event) => {
+    event.preventDefault();
+    input.blur();
+  });
+  search.addEventListener("input", () => {
+    clearTimeout(urlTimer);
+    urlTimer = setTimeout(setUrl, 180);
+    render();
+  });
+  clear.addEventListener("click", () => {
+    input.value = "";
+    applyFilter();
+    input.focus();
+  });
+  board.addEventListener("click", (event) => {
+    if (!event.target.closest("[data-reset-menu]")) return;
+    input.value = category = drink = "";
+    applyFilter();
+    input.focus();
+  });
+  window.addEventListener("monami:branch-changed", render);
+  window.addEventListener("hashchange", () => {
+    category = categoryFromHash();
+    drink = allowed(queryParams().get("drink"), drinks);
+    render();
+    revealSelectedFilter(filters);
+    revealSelectedFilter(drinkFilters);
+  });
+
+  render();
+  revealSelectedFilter(filters);
+  revealSelectedFilter(drinkFilters);
 })();
