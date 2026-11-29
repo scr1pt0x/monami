@@ -175,11 +175,14 @@ const setBranch = (branchKey, options = {}) => {
     button.textContent = currentBranch.displayName;
     button.setAttribute("aria-label", `Сменить филиал: ${currentBranch.displayName}`);
   });
-  updateInternalLinksWithBranch(branchKey);
 
   if (updateUrl) {
     setBranchToUrl(branchKey);
   }
+
+  window.dispatchEvent(new CustomEvent("monami:branch-changed", { detail: { branchKey } }));
+  updateInternalLinksWithBranch(branchKey);
+  renderDishPage();
 
   if (branchModal) {
     branchModal.hidden = true;
@@ -217,7 +220,13 @@ const renderDishPage = () => {
     return d;
   };
 
-  const selectedDish = resolveDish();
+  const selectedDishCandidate = resolveDish();
+  const currentBranch = document.documentElement.getAttribute("data-branch") || readBranchFromQuery() || readBranchFromStorage();
+  const selectedDish =
+    selectedDishCandidate &&
+    (!selectedDishCandidate.branches || selectedDishCandidate.branches.includes(currentBranch))
+      ? selectedDishCandidate
+      : null;
 
   const titleNode = document.querySelector("[data-dish-title]");
   const categoryNode = document.querySelector("[data-dish-category]");
@@ -226,11 +235,14 @@ const renderDishPage = () => {
   const priceNode = document.querySelector("[data-dish-price]");
   const imageNode = document.querySelector("[data-dish-image]");
   const allergenListNode = document.querySelector("[data-dish-allergens]");
+  const photo = imageNode?.closest("figure");
+  if (photo) photo.hidden = !selectedDish?.image;
 
   if (!selectedDish) {
     if (titleNode) titleNode.textContent = "Позиция недоступна";
     if (categoryNode) categoryNode.textContent = "";
     if (descNode) {
+      descNode.hidden = false;
       descNode.textContent = dishKey
         ? "Эта позиция не показывается на сайте или ссылка устарела. Откройте актуальное меню."
         : "Обновите страницу или откройте меню ещё раз.";
@@ -248,12 +260,19 @@ const renderDishPage = () => {
 
   if (titleNode) titleNode.textContent = selectedDish.title;
   if (categoryNode) categoryNode.textContent = selectedDish.category;
-  if (descNode) descNode.textContent = selectedDish.desc;
+  if (descNode) {
+    descNode.textContent = selectedDish.desc;
+    descNode.hidden = !selectedDish.desc;
+  }
   if (weightNode) weightNode.textContent = selectedDish.weight;
   if (priceNode) priceNode.textContent = selectedDish.price;
   if (imageNode) {
-    imageNode.setAttribute("src", selectedDish.image);
-    imageNode.setAttribute("alt", selectedDish.imageAlt);
+    if (selectedDish.image) {
+      imageNode.setAttribute("src", selectedDish.image);
+    } else {
+      imageNode.removeAttribute("src");
+    }
+    imageNode.setAttribute("alt", selectedDish.image ? selectedDish.imageAlt : "");
   }
 
   if (allergenListNode) {
@@ -274,8 +293,6 @@ if (storedTheme) {
 } else {
   applyTheme("light");
 }
-renderDishPage();
-
 if (themeOptions.length > 0) {
   themeOptions.forEach((option) => {
     option.addEventListener("click", () => {

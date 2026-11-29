@@ -38,6 +38,17 @@
       .replace(/</g, "&lt;")
       .replace(/"/g, "&quot;");
 
+  const getCurrentBranch = () => {
+    const activeBranch = document.documentElement.getAttribute("data-branch");
+    const branchFromQuery = new URLSearchParams(window.location.search).get("branch");
+    return activeBranch || branchFromQuery || localStorage.getItem("monami-branch") || "znamenskoe";
+  };
+
+  const filterByBranch = (data, branch) =>
+    Object.fromEntries(
+      Object.entries(data).filter(([, dish]) => !dish.branches || dish.branches.includes(branch))
+    );
+
   const thumbUrl = (src) => {
     if (!src || !src.includes(DISH_IMG_BASE)) {
       return src;
@@ -55,20 +66,23 @@
   const buildCard = (slug, dish) => {
     const label = `Открыть страницу: ${dish.title}`;
     const allergens = dish.allergens && dish.allergens.length ? buildAllergens(dish.allergens) : "";
-    return `<a class="dish-card" href="dish.html?item=${esc(slug)}" aria-label="${esc(label)}">
-                <div class="dish-photo">
+    const photo = dish.image
+      ? `<div class="dish-photo">
                   <img src="${esc(thumbUrl(dish.image))}" alt="${esc(dish.imageAlt || dish.title)}" width="800" height="600" loading="lazy" decoding="async" />
-                </div>
+                </div>`
+      : "";
+    const description = dish.desc ? `<p class="dish-desc">${esc(dish.desc)}</p>` : "";
+    const volume = dish.weight ? `<span>${esc(dish.weight)}</span>` : "";
+    const meta = volume || allergens ? `<div class="dish-meta">${volume}${allergens}</div>` : "";
+    return `<a class="dish-card" href="dish.html?item=${esc(slug)}" aria-label="${esc(label)}">
+                ${photo}
                 <div class="dish-body">
                   <div class="dish-top">
                     <h3>${esc(dish.title)}</h3>
                     <p class="dish-price">${esc(dish.price)}</p>
                   </div>
-                  <p class="dish-desc">${esc(dish.desc)}</p>
-                  <div class="dish-meta">
-                    <span>${esc(dish.weight)}</span>
-                    ${allergens}
-                  </div>
+                  ${description}
+                  ${meta}
                 </div>
               </a>`;
   };
@@ -150,7 +164,7 @@
         "<p class=\"menu-load-error\">Не удалось загрузить данные меню. Обновите страницу или проверьте подключение.</p>";
       return;
     }
-    renderMenuBoard(root, data);
+    renderMenuBoard(root, filterByBranch(data, getCurrentBranch()));
   }
 
   if (document.readyState === "loading") {
@@ -158,4 +172,6 @@
   } else {
     initMenuPage();
   }
+
+  window.addEventListener("monami:branch-changed", initMenuPage);
 })();
