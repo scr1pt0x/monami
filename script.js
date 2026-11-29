@@ -31,11 +31,12 @@ const branchData = {
 };
 
 const Monami = (() => {
+  const releaseVersion = "20261129-3";
   if (document.querySelector(".topbar")) {
     const currentPage = new URL(window.location.href);
     // Old HTML used timestamped asset URLs, so its next load reaches this recovery code.
-    if (currentPage.searchParams.get("v") !== "20261129-2") {
-      currentPage.searchParams.set("v", "20261129-2");
+    if (currentPage.searchParams.get("v") !== releaseVersion) {
+      currentPage.searchParams.set("v", releaseVersion);
       window.location.replace(currentPage.href);
     }
     return;
@@ -89,7 +90,7 @@ const Monami = (() => {
   };
 
   function dishUrl(slug, context = {}) {
-    const links = new URLSearchParams({ item: slug, branch: activeBranch });
+    const links = new URLSearchParams({ item: slug, branch: activeBranch, v: releaseVersion });
     if (context.query) links.set("q", context.query);
     if (context.category) links.set("section", context.category);
     if (context.drink) links.set("drink", context.drink);
@@ -115,11 +116,12 @@ const Monami = (() => {
   }
 
   function updatePageLinks() {
-    document.querySelectorAll("a[href]:not([data-fixed-branch])").forEach((link) => {
+    document.querySelectorAll("a[href]").forEach((link) => {
       const href = link.getAttribute("href");
       if (!/^(?:index|menu|dish|gallery|contacts|booking)\.html(?:[?#]|$)/.test(href)) return;
       const url = new URL(href, window.location.href);
-      url.searchParams.set("branch", activeBranch);
+      if (!link.hasAttribute("data-fixed-branch")) url.searchParams.set("branch", activeBranch);
+      url.searchParams.set("v", releaseVersion);
       link.setAttribute("href", `${url.pathname.split("/").at(-1)}${url.search}${url.hash}`);
     });
   }
